@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mapa Escuela</title>
+<link rel="stylesheet" href="mapa.css">
+</head>
+<body>
+
+    <h2>Mapa Escuela</h2>
+
+    <div class="contenedor" id="contenedor">
+
+      <!-- imagen principal -->
+      <img id="mapa" src="pisi4.png">
+
+      <!-- ===== PISO 1 ===== -->
+      <div class="piso" id="piso1" style="display:none;">
+        
+        <!-- 103 -->
+        <div id="103-1" class="circulo" style="top: 75px; left: 180px;" onclick="mostrar('103',1)"></div>
+        <div id="103-2" class="circulo" style="top: 75px; left: 200px;" onclick="mostrar('103',2)"></div>
+        <div id="103-3" class="circulo" style="top: 75px; left: 220px;" onclick="mostrar('103',3)"></div>
+
+        <!-- 102 -->
+        <div id="102-1" class="circulo" style="top: 75px; left: 300px;" onclick="mostrar('102',1)"></div>
+        <div id="102-2" class="circulo" style="top: 75px; left: 320px;" onclick="mostrar('102',2)"></div>
+        <div id="102-3" class="circulo" style="top: 75px; left: 340px;" onclick="mostrar('102',3)"></div>
+
+        <!-- 101 -->
+        <div id="101-1" class="circulo" style="top: 125px; left: 700px;" onclick="mostrar('101',1)"></div>
+        <div id="101-2" class="circulo" style="top: 145px; left: 700px;" onclick="mostrar('101',2)"></div>
+        <div id="101-3" class="circulo" style="top: 165px; left: 700px;" onclick="mostrar('101',3)"></div>
+
+        <!--call lab -->
+        <div id="call-lab-1" class="circulo" style="top: 320px; left: 170px;" onclick="mostrar('call-lab',1)"></div>
+        <div id="call-lab-2" class="circulo" style="top: 320px; left: 190px;" onclick="mostrar('call-lab',2)"></div>
+        <div id="call-lab-3" class="circulo" style="top: 320px; left: 210px;" onclick="mostrar('call-lab',3)"></div>
+      </div>
+
+      <!-- ===== PISO 2 ===== -->
+      <div class="piso" id="piso2" style="display:none;">
+        <div id="207-1" class="circulo" style="top: 100px; left: 230px;" onclick="mostrar('201',1)"></div>
+        <div id="207-2" class="circulo" style="top: 100px; left: 260px;" onclick="mostrar('201',2)"></div>
+        <div id="207-3" class="circulo" style="top: 100px; left: 290px;" onclick="mostrar('201',3)"></div>
+
+        <div id="202-1" class="circulo" style="top: 320px; left: 350px;" onclick="mostrar('202',1)"></div>
+        <div id="202-2" class="circulo" style="top: 320px; left: 380px;" onclick="mostrar('202',2)"></div>
+        <div id="202-3" class="circulo" style="top: 320px; left: 410px;" onclick="mostrar('202',3)"></div>
+
+        <div id="201-1" class="circulo" style="top: 320px; left: 120px;" onclick="mostrar('201',1)"></div>
+        <div id="201-2" class="circulo" style="top: 320px; left: 150px;" onclick="mostrar('201',2)"></div>
+        <div id="201-3" class="circulo" style="top: 320px; left: 180px;" onclick="mostrar('201',3)"></div>
+
+        <div id="203a-1" class="circulo" style="top: 320px; left: 565px;" onclick="mostrar('203',1)"></div>
+        <div id="203a-2" class="circulo" style="top: 320px; left: 590px;" onclick="mostrar('203',2)"></div>
+        <div id="203a-3" class="circulo" style="top: 320px; left: 615px;" onclick="mostrar('203',3)"></div>
+
+        <div id="203b-1" class="circulo" style="top: 370px; left: 565px;" onclick="mostrar('203',1)"></div>
+        <div id="203b-2" class="circulo" style="top: 370px; left: 590px;" onclick="mostrar('203',2)"></div>
+        <div id="203b-3" class="circulo" style="top: 370px; left: 615px;" onclick="mostrar('203',3)"></div>
+
+        <div id="204-1" class="circulo" style="top: 260px; left: 565px;" onclick="mostrar('204',1)"></div>
+        <div id="204-2" class="circulo" style="top: 260px; left: 590px;" onclick="mostrar('204',2)"></div>
+        <div id="204-3" class="circulo" style="top: 260px; left: 615px;" onclick="mostrar('204',3)"></div>
+
+        <div id="205-1" class="circulo" style="top: 260px; left: 565px;" onclick="mostrar('205',1)"></div>
+        <div id="205-2" class="circulo" style="top: 370px; left: 590px;" onclick="mostrar('205',2)"></div>
+        <div id="205-3" class="circulo" style="top: 370px; left: 615px;" onclick="mostrar('205',3)"></div>
+        
+        <div id="206-1" class="circulo" style="top: 420px; left: 565px;" onclick="mostrar('206',1)"></div>
+        <div id="206-2" class="circulo" style="top: 420px; left: 590px;" onclick="mostrar('206',2)"></div>
+        <div id="206-3" class="circulo" style="top: 420px; left: 615px;" onclick="mostrar('206',3)"></div>
+
+        <div id="208-1" class="circulo" style="top: 470px; left: 565px;" onclick="mostrar('208',1)"></div>
+        <div id="208-2" class="circulo" style="top: 470px; left: 590px;" onclick="mostrar('208',2)"></div>
+        <div id="208-3" class="circulo" style="top: 470px; left: 615px;" onclick="mostrar('208',3)"></div>
+
+
+
+
+      </div>
+
+      <!-- ===== PISO 3 ===== -->
+      <div class="piso" id="piso3" style="display:none;">
+        <div id="301-1" class="circulo" style="top: 150px; left: 250px;" onclick="mostrar('301',1)"></div>
+        <div id="301-2" class="circulo" style="top: 150px; left: 280px;" onclick="mostrar('301',2)"></div>
+        <div id="301-3" class="circulo" style="top: 150px; left: 310px;" onclick="mostrar('301',3)"></div>
+      </div>
+
+      
+      <div class="overlayMapa" id="overlayMapa" style="display: none;">
+        <div class="menuMapa">
+          <h3>Selecciona un piso</h3>
+          <button onclick="cambiarPiso(1)">Piso 1</button>
+          <button onclick="cambiarPiso(2)">Piso 2</button>
+          <button onclick="cambiarPiso(3)">Piso 3</button>
+        </div>
+      </div>
+
+    </div>
+
+    
+    <div id="tooltip" class="tooltip"></div>
+
+    <div id="panel">
+      <h3>Asignación</h3>
+      <p id="infoLugar">Selecciona un lugar</p>
+
+      <h4>Teachers</h4>
+      <ul>
+        <li onclick="asignar('Ana','teacher')">Ana</li>
+        <li onclick="asignar('Luis','teacher')">Luis</li>
+      </ul>
+
+      <h4>Asistentes</h4>
+      <ul>
+        <li onclick="asignar('Carlos','asistente')">Carlos</li>
+        <li onclick="asignar('Sofía','asistente')">Sofía</li>
+        <li onclick="asignar('María','asistente')">María</li>
+      </ul>
+    </div>
+
+    <script>
+    
+    let lugarSeleccionado = null;
+    let pisoActual = null; 
+    const ocupacion = {};
+
+    
+    document.getElementById("contenedor").addEventListener("click", (e) => {
+      const esCirculo = e.target.classList.contains("circulo");
+      const esOverlay = e.target.closest(".overlayMapa");
+      
+      if (!esCirculo && !esOverlay) {
+        mostrarOverlay();
+      }
+    });
+
+    function mostrarOverlay() {
+      const overlay = document.getElementById("overlayMapa");
+      overlay.style.display = "flex";
+    }
+
+    function ocultarOverlay() {
+      const overlay = document.getElementById("overlayMapa");
+      overlay.style.display = "none";
+    }
+
+    function cambiarPiso(piso) {
+      pisoActual = piso;
+      
+      document.getElementById("mapa").src = piso + ".png";
+      
+      document.getElementById("piso1").style.display = "none";
+      document.getElementById("piso2").style.display = "none";
+      document.getElementById("piso3").style.display = "none";
+      
+      document.getElementById("piso" + piso).style.display = "block";
+      
+      ocultarOverlay();
+    }
+
+    function mostrar(salon, numero) {
+      lugarSeleccionado = salon + "-" + numero;
+
+      document.getElementById("infoLugar").innerText =
+        "Salón: " + salon + " | Lugar: " + numero;
+    }
+
+    function asignar(nombre, tipo) {
+      if (!lugarSeleccionado) {
+        alert("Selecciona un lugar primero");
+        return;
+      }
+
+      if (!ocupacion[lugarSeleccionado]) {
+        ocupacion[lugarSeleccionado] = {
+          teacher: null,
+          asistentes: []
+        };
+      }
+
+      if (tipo === "teacher") {
+        ocupacion[lugarSeleccionado].teacher = nombre;
+      } else {
+        if (ocupacion[lugarSeleccionado].asistentes.length < 2) {
+          ocupacion[lugarSeleccionado].asistentes.push(nombre);
+        } else {
+          alert("Máximo 2 asistentes");
+          return;
+        }
+      }
+
+      document.getElementById(lugarSeleccionado).classList.add("ocupado");
+      
+      lugarSeleccionado = null;
+      document.getElementById("infoLugar").innerText = "Selecciona un lugar";
+    }
+
+    const tooltip = document.getElementById("tooltip");
+
+    document.querySelectorAll(".circulo").forEach(c => {
+
+      c.addEventListener("mousemove", (e) => {
+        let id = c.id;
+        let data = ocupacion[id];
+
+        let texto = "<b>" + id + "</b><br>";
+
+        if (!data) {
+          texto += "Estado: Libre";
+        } else {
+          texto += "Teacher: " + (data.teacher || "Nadie") + "<br>";
+          texto += "Asistentes: " + (data.asistentes.join(", ") || "Nadie");
+        }
+
+        tooltip.innerHTML = texto;
+        tooltip.style.display = "block";
+        tooltip.style.left = e.pageX + 10 + "px";
+        tooltip.style.top = e.pageY + 10 + "px";
+      });
+
+      c.addEventListener("mouseleave", () => {
+        tooltip.style.display = "none";
+      });
+
+    });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "sveapp",
+  "version": "1.0.0",
+  "description": "Aplicación de login para coordinadores",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "electron": "^latest"
+  }
+}

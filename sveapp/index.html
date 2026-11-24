@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVE PLANNING - Acceso</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css" />
+    <style>
+        /* Estilos adicionales para asegurar que los inputs siempre funcionen */
+        .form.login input, .form.signup input {
+            pointer-events: auto !important;
+            opacity: 1 !important;
+            z-index: 10 !important;
+            position: relative !important;
+        }
+        .form.login, .form.signup {
+            pointer-events: auto !important;
+        }
+        .container .form {
+            transition: none !important;
+        }
+        input:disabled, input[readonly] {
+            background: white !important;
+            color: #333 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+      <div class="forms">
+        <!-- Formulario de Login -->
+        <div class="form login">
+          <span class="title">Acceso a Coordinadores</span>
+          <form id="login-form" onsubmit="return false;">
+            <div class="input-field">
+              <input type="text" id="usuario" placeholder="Usuario" />
+              <i class="uil uil-envelope icon"></i>
+            </div>
+            <div class="input-field">
+              <input type="password" id="password" placeholder="Contraseña" />
+              <i class="uil uil-lock icon"></i>
+              <i class="uil uil-eye-slash showHidePw"></i>
+            </div>
+            <div class="checkbox-text">
+              <a href="#" id="forgot-password" class="text">¿Olvidaste tu contraseña?</a>
+            </div>
+            <div class="input-field button">
+              <input type="submit" id="btnLogin" value="Acceder" />
+            </div>
+          </form>
+          <div class="login-signup">
+            <span class="text">
+              ¿Eres un Coordinador nuevo?
+              <a href="#" class="text signup-link">Crear Cuenta</a>
+            </span>
+          </div>
+        </div>
+
+        <!-- Formulario de Registro -->
+        <div class="form signup">
+          <span class="title">Crear Cuenta</span>
+          <form id="signup-form" onsubmit="return false;">
+            <div class="input-field">
+              <input type="text" id="new-usuario" placeholder="Usuario" />
+              <i class="uil uil-user"></i>
+            </div>
+            <div class="input-field">
+              <input type="password" id="new-password" placeholder="Contraseña" />
+              <i class="uil uil-lock icon"></i>
+            </div>
+            <div class="input-field">
+              <input type="password" id="confirm-password" placeholder="Confirmar contraseña" />
+              <i class="uil uil-lock icon"></i>
+              <i class="uil uil-eye-slash showHidePw"></i>
+            </div>
+            <div class="input-field button">
+              <input type="submit" id="btnRegister" value="Registrar" />
+            </div>
+          </form>
+          <div class="login-signup">
+            <span class="text">
+              ¿Ya eres Coordinador?
+              <a href="#" class="text login-link">Iniciar Sesión</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+        // ===== MOSTRAR/OCULTAR CONTRASEÑA =====
+        const container = document.querySelector(".container");
+        const signUp = document.querySelector(".signup-link");
+        const loginLink = document.querySelector(".login-link");
+
+        // Función para resetear los formularios
+        function resetearFormularios() {
+            // Limpiar login
+            document.getElementById('usuario').value = '';
+            document.getElementById('password').value = '';
+            // Limpiar registro
+            document.getElementById('new-usuario').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            // Forzar que los inputs tengan pointer-events
+            document.querySelectorAll('input').forEach(input => {
+                input.style.pointerEvents = 'auto';
+                input.disabled = false;
+            });
+        }
+
+        // Mostrar/ocultar contraseña
+        document.querySelectorAll(".showHidePw").forEach(eyeIcon => {
+            eyeIcon.addEventListener("click", function(e) {
+                e.stopPropagation();
+                const input = this.parentElement.querySelector("input");
+                if (input.type === "password") {
+                    input.type = "text";
+                    this.classList.replace("uil-eye-slash", "uil-eye");
+                } else {
+                    input.type = "password";
+                    this.classList.replace("uil-eye", "uil-eye-slash");
+                }
+            });
+        });
+
+        // Cambiar a registro
+        signUp.addEventListener("click", (e) => {
+            e.preventDefault();
+            resetearFormularios();
+            container.classList.add("active");
+        });
+
+        // Cambiar a login
+        loginLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            resetearFormularios();
+            container.classList.remove("active");
+        });
+
+        // ===== FUNCIONES DE USUARIOS =====
+        function obtenerUsuarios() {
+            const usuarios = localStorage.getItem('usuarios_sve');
+            if (usuarios) {
+                return JSON.parse(usuarios);
+            } else {
+                const defaultUsers = [{ usuario: 'fanny', password: '12345' }];
+                localStorage.setItem('usuarios_sve', JSON.stringify(defaultUsers));
+                return defaultUsers;
+            }
+        }
+
+        function guardarUsuarios(usuarios) {
+            localStorage.setItem('usuarios_sve', JSON.stringify(usuarios));
+        }
+
+        function registrarUsuario(usuario, password) {
+            const usuarios = obtenerUsuarios();
+            if (usuarios.find(u => u.usuario === usuario)) {
+                alert('❌ El usuario ya existe');
+                return false;
+            }
+            usuarios.push({ usuario: usuario, password: password });
+            guardarUsuarios(usuarios);
+            return true;
+        }
+
+        function validarLogin(usuario, password) {
+            const usuarios = obtenerUsuarios();
+            return usuarios.find(u => u.usuario === usuario && u.password === password) !== undefined;
+        }
+
+        function recuperarContraseña(usuario) {
+            const usuarios = obtenerUsuarios();
+            const encontrado = usuarios.find(u => u.usuario === usuario);
+            if (encontrado) {
+                alert(`🔐 Tu contraseña es: ${encontrado.password}`);
+            } else {
+                alert('❌ Usuario no encontrado');
+            }
+        }
+
+        // ===== EVENTO LOGIN =====
+        document.getElementById('btnLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            const usuario = document.getElementById('usuario').value;
+            const password = document.getElementById('password').value;
+            
+            if (usuario === '' || password === '') {
+                alert('❌ Completa todos los campos');
+                return;
+            }
+            
+            if (validarLogin(usuario, password)) {
+                localStorage.setItem('usuarioActual', usuario);
+                window.location.href = 'menu1.html';
+            } else {
+                alert('❌ Usuario o contraseña incorrectos');
+            }
+        });
+
+        // ===== EVENTO REGISTRO =====
+        document.getElementById('btnRegister').addEventListener('click', function(e) {
+            e.preventDefault();
+            const usuario = document.getElementById('new-usuario').value;
+            const password = document.getElementById('new-password').value;
+            const confirm = document.getElementById('confirm-password').value;
+            
+            if (!usuario || !password) {
+                alert('❌ Completa todos los campos');
+                return;
+            }
+            if (password !== confirm) {
+                alert('❌ Las contraseñas no coinciden');
+                return;
+            }
+            if (password.length < 4) {
+                alert('❌ La contraseña debe tener al menos 4 caracteres');
+                return;
+            }
+            if (registrarUsuario(usuario, password)) {
+                resetearFormularios();
+                container.classList.remove('active');
+                // Asegurar que los inputs de login funcionen
+                setTimeout(() => {
+                    document.getElementById('usuario').focus();
+                }, 100);
+                alert('✅ Usuario creado. Ahora inicia sesión.');
+            }
+        });
+
+        // ===== EVENTO OLVIDÉ CONTRASEÑA =====
+        document.getElementById('forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            const usuario = prompt('Ingresa tu usuario:');
+            if (usuario && usuario.trim() !== '') {
+                recuperarContraseña(usuario.trim());
+            }
+        });
+
+        // ===== LOGIN CON TECLA ENTER =====
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const loginForm = document.querySelector('.form.login');
+                if (loginForm && window.getComputedStyle(loginForm).opacity !== '0') {
+                    document.getElementById('btnLogin').click();
+                }
+            }
+        });
+
+        // Asegurar que los inputs siempre estén activos al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            resetearFormularios();
+            document.getElementById('usuario').focus();
+        });
+    </script>
+</body>
+</html>

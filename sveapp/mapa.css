@@ -1,0 +1,96 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+.contenedor {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.circulo {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+    cursor: pointer;
+    background: #ffc107;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 3px rgba(0,0,0,0.5);
+}
+
+.circulo:hover {
+    transform: scale(1.3);
+    background: #28a745;
+}
+
+.piso {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.overlayMapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.menuMapa {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: default;
+}
+
+.menuMapa button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #1e5799;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+.tooltip {
+    position: fixed;
+    background: rgba(0,0,0,0.85);
+    color: white;
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 6px;
+    pointer-events: none;
+    display: none;
+    z-index: 1000;
+    white-space: nowrap;
+}
+
+.mapa-panel {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+}
+
+.mapa-panel h3, .mapa-panel h4 {
+    color: #1e5799;
+}

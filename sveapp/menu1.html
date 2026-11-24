@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVE PLANNING</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="stylemenu1.css">
+    <link rel="stylesheet" href="mapa.css">
+    <style>
+        .mapa-wrapper {
+            display: flex !important;
+            flex-direction: row !important;
+            gap: 30px !important;
+            justify-content: center !important;
+            align-items: flex-start !important;
+            width: 100% !important;
+        }
+        .mapa-imagen {
+            flex-shrink: 0 !important;
+        }
+        .mapa-panel {
+            width: 280px !important;
+            flex-shrink: 0 !important;
+        }
+        @media (max-width: 900px) {
+            .mapa-wrapper {
+                flex-direction: column !important;
+                align-items: center !important;
+            }
+            .mapa-panel {
+                width: 100% !important;
+                max-width: 400px !important;
+            }
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .radio-group label {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .radio-group input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">
+            <img src="SVE1.png" alt="Agualulco" class="logoo">
+            <h1>SVE Planning</h1>
+        </div>
+        <div class="user-info">
+            <i class="fas fa-user-circle"></i>
+            <span id="current-user">Coordinador</span>
+        </div>
+    </div>
+</header>
+
+<div class="main-container">
+    <nav class="menu">
+        <h2>Menú Principal</h2>
+        <ul>
+            <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="#" data-section="mapa"><i class="fas fa-map-marked-alt"></i> Mapa</a></li>
+            <li><a href="#" data-section="guardias"><i class="fas fa-shield-alt"></i> Guardias</a></li>
+            <li><a href="#" data-section="listas"><i class="fas fa-list"></i> Listas de Asistencias</a></li>
+            <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <!-- Dashboard -->
+        <section id="dashboard" class="section active">
+            <h2 class="section-title"><i class="fas fa-home"></i> Inicio</h2>
+            
+            <div style="text-align: center; padding: 40px 20px;">
+                <i class="fas fa-check-circle" style="font-size: 80px; color: #28a745;"></i>
+                <h2 style="color: #1e5799; margin: 20px 0;">¡Bienvenido al Sistema!</h2>
+                <p style="color: #666; max-width: 500px; margin: 0 auto;">
+                    Utiliza el menú lateral para gestionar asistencias, asignar salones y organizar guardias.
+                </p>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px;">
+                <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 12px; min-width: 120px;">
+                    <div style="font-size: 28px; font-weight: bold; color: #1e5799;" id="total-personas-dash">0</div>
+                    <div style="font-size: 12px; color: #666;">Marcaron asistencia</div>
+                </div>
+                <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 12px; min-width: 120px;">
+                    <div style="font-size: 28px; font-weight: bold; color: #ffc107;" id="total-pendientes-dash">0</div>
+                    <div style="font-size: 12px; color: #666;">Pendientes</div>
+                </div>
+                <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 12px; min-width: 120px;">
+                    <div style="font-size: 28px; font-weight: bold; color: #17a2b8;" id="fecha-dash">-</div>
+                    <div style="font-size: 12px; color: #666;">Fecha actual</div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            function actualizarDashboardSimple() {
+                if (window.asistenciaCheckin) {
+                    const teachers = ['Ana García', 'Luis Martínez', 'Martha Rodríguez', 'Javier López'];
+                    const asistentes = ['Carlos Pérez', 'Sofía Ramírez', 'María González', 'José Hernández', 'Laura Flores'];
+                    let presentes = 0;
+                    [...teachers, ...asistentes].forEach(p => {
+                        if (window.asistenciaCheckin.estaDisponible(p)) presentes++;
+                    });
+                    document.getElementById('total-personas-dash').innerText = presentes;
+                    document.getElementById('total-pendientes-dash').innerText = 9 - presentes;
+                }
+                const hoy = new Date();
+                document.getElementById('fecha-dash').innerText = hoy.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit' });
+            }
+            
+            // Ejecutar al cargar
+            setTimeout(actualizarDashboardSimple, 500);
+            
+            // Actualizar cada vez que se marque asistencia (opcional)
+            if (window.asistenciaCheckin) {
+                const originalMarcar = window.asistenciaCheckin.marcarAsistencia;
+                window.asistenciaCheckin.marcarAsistencia = function(nombre, tipo) {
+                    originalMarcar(nombre, tipo);
+                    setTimeout(actualizarDashboardSimple, 100);
+                };
+            }
+        </script>
+
+        <!-- Mapa -->
+        <section id="mapa" class="section">
+            <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> Mapa de la Escuela</h2>
+            <div class="mapa-wrapper" style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;">
+                <div class="mapa-imagen" style="flex-shrink: 0;">
+                    <div class="contenedor" id="contenedor">
+                        <img id="mapa-img" src="pisi4.png" style="width: 550px; height: auto; display: block;">
+                        
+                        <!-- PISO 1 -->
+                        <div class="piso" id="piso1" style="display:none;">
+                            <div id="103-1" class="circulo" style="top: 55px; left: 80px;" onclick="mostrar('103',1)"></div>
+                            <div id="103-2" class="circulo" style="top: 55px; left: 100px;" onclick="mostrar('103',2)"></div>
+                            <div id="103-3" class="circulo" style="top: 55px; left: 120px;" onclick="mostrar('103',3)"></div>
+                            <div id="102-1" class="circulo" style="top: 55px; left: 240px;" onclick="mostrar('102',1)"></div>
+                            <div id="102-2" class="circulo" style="top: 55px; left: 260px;" onclick="mostrar('102',2)"></div>
+                            <div id="102-3" class="circulo" style="top: 55px; left: 280px;" onclick="mostrar('102',3)"></div>
+                            <div id="101-1" class="circulo" style="top: 82px; left: 470px;" onclick="mostrar('101',1)"></div>
+                            <div id="101-2" class="circulo" style="top: 96px; left: 470px;" onclick="mostrar('101',2)"></div>
+                            <div id="101-3" class="circulo" style="top: 110px; left: 470px;" onclick="mostrar('101',3)"></div>
+                            <div id="call-lab-1" class="circulo" style="top: 220px; left: 112px;" onclick="mostrar('call-lab',1)"></div>
+                            <div id="call-lab-2" class="circulo" style="top: 220px; left: 127px;" onclick="mostrar('call-lab',2)"></div>
+                            <div id="call-lab-3" class="circulo" style="top: 220px; left: 142px;" onclick="mostrar('call-lab',3)"></div>
+                        </div>
+                        
+                        <!-- PISO 2 -->
+                        <div class="piso" id="piso2" style="display:none;">
+                            <div id="207-1" class="circulo" style="top: 75px; left: 160px;" onclick="mostrar('207',1)"></div>
+                            <div id="207-2" class="circulo" style="top: 75px; left: 180px;" onclick="mostrar('207',2)"></div>
+                            <div id="207-3" class="circulo" style="top: 75px; left: 200px;" onclick="mostrar('207',3)"></div>
+                            <div id="202-1" class="circulo" style="top: 225px; left: 240px;" onclick="mostrar('202',1)"></div>
+                            <div id="202-2" class="circulo" style="top: 225px; left: 260px;" onclick="mostrar('202',2)"></div>
+                            <div id="202-3" class="circulo" style="top: 225px; left: 280px;" onclick="mostrar('202',3)"></div>
+                            <div id="201-1" class="circulo" style="top: 225px; left: 80px;" onclick="mostrar('201',1)"></div>
+                            <div id="201-2" class="circulo" style="top: 225px; left: 100px;" onclick="mostrar('201',2)"></div>
+                            <div id="201-3" class="circulo" style="top: 225px; left: 120px;" onclick="mostrar('201',3)"></div>
+                            <div id="203a-1" class="circulo" style="top: 220px; left: 390px;" onclick="mostrar('203a',1)"></div>
+                            <div id="203a-2" class="circulo" style="top: 220px; left: 405px;" onclick="mostrar('203a',2)"></div>
+                            <div id="203a-3" class="circulo" style="top: 220px; left: 420px;" onclick="mostrar('203a',3)"></div>
+                            <div id="203b-1" class="circulo" style="top: 255px; left: 390px;" onclick="mostrar('203b',1)"></div>
+                            <div id="203b-2" class="circulo" style="top: 255px; left: 405px;" onclick="mostrar('203b',2)"></div>
+                            <div id="203b-3" class="circulo" style="top: 255px; left: 420px;" onclick="mostrar('203b',3)"></div>
+                            <div id="204-1" class="circulo" style="top: 180px; left: 390px;" onclick="mostrar('204',1)"></div>
+                            <div id="204-2" class="circulo" style="top: 180px; left: 405px;" onclick="mostrar('204',2)"></div>
+                            <div id="204-3" class="circulo" style="top: 180px; left: 420px;" onclick="mostrar('204',3)"></div>
+                            <div id="205-1" class="circulo" style="top: 135px; left: 390px;" onclick="mostrar('205',1)"></div>
+                            <div id="205-2" class="circulo" style="top: 135px; left: 405px;" onclick="mostrar('205',2)"></div>
+                            <div id="205-3" class="circulo" style="top: 135px; left: 420px;" onclick="mostrar('205',3)"></div>
+                            <div id="206-1" class="circulo" style="top: 85px; left: 390px;" onclick="mostrar('206',1)"></div>
+                            <div id="206-2" class="circulo" style="top: 85px; left: 405px;" onclick="mostrar('206',2)"></div>
+                            <div id="206-3" class="circulo" style="top: 85px; left: 420px;" onclick="mostrar('206',3)"></div>
+                            <div id="208-1" class="circulo" style="top: 45px; left: 390px;" onclick="mostrar('207',1)"></div>
+                            <div id="208-2" class="circulo" style="top: 45px; left: 405px;" onclick="mostrar('207',2)"></div>
+                            <div id="208-3" class="circulo" style="top: 45px; left: 420px;" onclick="mostrar('207',3)"></div>
+                        </div>
+                        
+                        <!-- PISO 3 -->
+                        <div class="piso" id="piso3" style="display:none;">
+                            <div id="301-1" class="circulo" style="top: 220px; left: 90px;" onclick="mostrar('301',1)"></div>
+                            <div id="301-2" class="circulo" style="top: 220px; left: 110px;" onclick="mostrar('301',2)"></div>
+                            <div id="301-3" class="circulo" style="top: 220px; left: 130px;" onclick="mostrar('301',3)"></div>
+                            <div id="302-1" class="circulo" style="top: 220px; left: 240px;" onclick="mostrar('302',1)"></div>
+                            <div id="302-2" class="circulo" style="top: 220px; left: 260px;" onclick="mostrar('302',2)"></div>
+                            <div id="302-3" class="circulo" style="top: 220px; left: 280px;" onclick="mostrar('302',3)"></div>
+                            <div id="303-1" class="circulo" style="top: 220px; left: 410px;" onclick="mostrar('303',1)"></div>
+                            <div id="303-2" class="circulo" style="top: 220px; left: 430px;" onclick="mostrar('303',2)"></div>
+                            <div id="303-3" class="circulo" style="top: 220px; left: 450px;" onclick="mostrar('303',3)"></div>
+                            <div id="305-1" class="circulo" style="top: 160px; left: 385px;" onclick="mostrar('305',1)"></div>
+                            <div id="305-2" class="circulo" style="top: 160px; left: 400px;" onclick="mostrar('305',2)"></div>
+                            <div id="305-3" class="circulo" style="top: 160px; left: 415px;" onclick="mostrar('305',3)"></div>
+                            <div id="306-1" class="circulo" style="top: 120px; left: 385px;" onclick="mostrar('306',1)"></div>
+                            <div id="306-2" class="circulo" style="top: 120px; left: 400px;" onclick="mostrar('306',2)"></div>
+                            <div id="306-3" class="circulo" style="top: 120px; left: 415px;" onclick="mostrar('306',3)"></div>
+                            <div id="307-1" class="circulo" style="top: 40px; left: 385px;" onclick="mostrar('307',1)"></div>
+                            <div id="307-2" class="circulo" style="top: 40px; left: 400px;" onclick="mostrar('307',2)"></div>
+                            <div id="307-3" class="circulo" style="top: 40px; left: 415px;" onclick="mostrar('307',3)"></div>
+                        </div>
+                        
+                        <div class="overlayMapa" id="overlayMapa" style="display: none;">
+                            <div class="menuMapa">
+                                <h3>Selecciona un piso</h3>
+                                <button onclick="cambiarPiso(1)">Piso 1</button>
+                                <button onclick="cambiarPiso(2)">Piso 2</button>
+                                <button onclick="cambiarPiso(3)">Piso 3</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mapa-panel" id="panel-mapa" style="width: 320px; flex-shrink: 0;">
+                    <h3><i class="fas fa-clipboard-list"></i> Asignación</h3>
+                    <p id="infoLugar">Selecciona un lugar</p>
+                    <h4><i class="fas fa-chalkboard-user"></i> Teachers</h4>
+                    <ul id="lista-teachers">
+                        <li style="color: #999; text-align: center;">Cargando...</li>
+                    </ul>
+                    <h4><i class="fas fa-users"></i> Teacher Aides</h4>
+                    <ul id="lista-asistentes">
+                        <li style="color: #999; text-align: center;">Cargando...</li>
+                    </ul>
+                    <hr>
+                    <div style="font-size: 12px; color: #666; text-align: center;">
+                        <i class="fas fa-info-circle"></i> Haz clic en un salón, luego en el nombre
+                    </div>
+                </div>
+            </div>
+            <div id="tooltip" class="tooltip"></div>
+        </section>
+
+        <!-- Guardias -->
+        <section id="guardias" class="section">
+            <h2 class="section-title"><i class="fas fa-shield-alt"></i> Guardias</h2>
+            
+            <div style="margin-bottom: 25px; padding: 15px; background: #f0f7ff; border-radius: 10px; display: flex; gap: 20px; flex-wrap: wrap;">
+                <div><strong>Fecha:</strong> <span id="guardia-fecha">-</span></div>
+                <div><strong>Teacher Aides disponibles:</strong> <span id="total-asistentes-disponibles">0</span></div>
+                <div><strong>Asignados hoy:</strong> <span id="total-guardias-asignados">0</span></div>
+                <div><strong>Cupos restantes:</strong> <span id="total-guardias-pendientes">0</span></div>
+                <div><button id="btn-exportar-guardias" style="padding: 5px 12px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer;"><i class="fas fa-file-excel"></i> Exportar</button></div>
+            </div>
+            
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <thead>
+                        <tr style="background: #f8f9fa; border-bottom: 2px solid #e0e0e0;">
+                            <th style="padding: 12px; text-align: left;">Zona</th>
+                            <th style="padding: 12px; text-align: left;">Ubicación</th>
+                            <th style="padding: 12px; text-align: left;">Teacher Aides Asignados (máx 2)</th>
+                            <th style="padding: 12px; text-align: center;">Agregar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🚻 Baños</td>
+                            <td>Pisos 1 y 3</td>
+                            <td id="guardia-banos" style="color:#999;">No asignado</td>
+                            <td style="text-align:center;">
+                                <select id="select-banos" style="padding:6px 10px;border-radius:6px;"><option value="">Seleccionar...</option></select>
+                                <button onclick="asignarGuardia('banos')" style="margin-left:8px;padding:6px 12px;background:#1e5799;color:white;border:none;border-radius:6px;">+ Agregar</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>🪜 Escaleras</td>
+                            <td>Acceso principal y secundario</td>
+                            <td id="guardia-escaleras" style="color:#999;">No asignado</td>
+                            <td style="text-align:center;">
+                                <select id="select-escaleras" style="padding:6px 10px;border-radius:6px;"><option value="">Seleccionar...</option></select>
+                                <button onclick="asignarGuardia('escaleras')" style="margin-left:8px;padding:6px 12px;background:#1e5799;color:white;border:none;border-radius:6px;">+ Agregar</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>🔒 Valla</td>
+                            <td>Cercas de protección</td>
+                            <td id="guardia-balla" style="color:#999;">No asignado</td>
+                            <td style="text-align:center;">
+                                <select id="select-balla" style="padding:6px 10px;border-radius:6px;"><option value="">Seleccionar...</option></select>
+                                <button onclick="asignarGuardia('balla')" style="margin-left:8px;padding:6px 12px;background:#1e5799;color:white;border:none;border-radius:6px;">+ Agregar</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>🍽️ Receso</td>
+                            <td>Área de receso</td>
+                            <td id="guardia-receso" style="color:#999;">No asignado</td>
+                            <td style="text-align:center;">
+                                <select id="select-receso" style="padding:6px 10px;border-radius:6px;"><option value="">Seleccionar...</option></select>
+                                <button onclick="asignarGuardia('receso')" style="margin-left:8px;padding:6px 12px;background:#1e5799;color:white;border:none;border-radius:6px;">+ Agregar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 25px; display: flex; justify-content: flex-end;">
+                <button id="btn-guardar-guardias" style="padding: 10px 30px; background: #28a745; color: white; border: none; border-radius: 6px;"><i class="fas fa-save"></i> Guardar Asignaciones</button>
+            </div>
+        </section>
+
+        <!-- Listas de Asistencias -->
+        <section id="listas" class="section">
+            <h2 class="section-title"><i class="fas fa-list"></i> Listas de Asistencias</h2>
+            
+            <div style="margin-bottom: 25px; display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;">
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <div><label style="font-size:12px;">Fecha</label><input type="date" id="asistencia-fecha" style="padding:8px 12px;border-radius:6px;border:1px solid #ddd;"></div>
+                    <div><label style="font-size:12px;">Tipo</label><select id="asistencia-tipo" style="padding:8px 12px;border-radius:6px;"><option value="todos">Todos</option><option value="teacher">Teachers</option><option value="asistente">Teacher Aides</option></select></div>
+                    <div><button id="btn-filtrar-asistencia" style="padding:8px 20px;background:#1e5799;color:white;border:none;border-radius:6px;"><i class="fas fa-search"></i> Filtrar</button></div>
+                </div>
+                <div><button id="btn-exportar-excel" style="padding:8px 20px;background:#28a745;color:white;border:none;border-radius:6px;"><i class="fas fa-file-excel"></i> Exportar a Excel</button></div>
+            </div>
+            
+            <div style="margin-bottom: 20px; padding: 15px; background: #f0f7ff; border-radius: 10px; display: flex; gap: 20px; flex-wrap: wrap;">
+                <div><strong>Asignaciones del día:</strong> <span id="total-asignaciones">0</span></div>
+                <div><strong>Teachers:</strong> <span id="total-teachers">0</span></div>
+                <div><strong>Teacher Aides:</strong> <span id="total-asistentes">0</span></div>
+                <div><strong>Presentes:</strong> <span id="total-presentes">0</span></div>
+                <div><strong>Ausentes:</strong> <span id="total-ausentes">0</span></div>
+            </div>
+            
+            <div style="overflow-x: auto;">
+                <table style="width:100%; border-collapse:collapse; background:white; border-radius:10px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                    <thead><tr style="background:#f8f9fa; border-bottom:2px solid #e0e0e0;">
+                        <th style="padding:12px;">#</th><th style="padding:12px;">Nombre</th><th style="padding:12px;">Tipo</th>
+                        <th style="padding:12px;">Salón Asignado</th><th style="padding:12px;text-align:center;">Asistencia</th><th style="padding:12px;">Observaciones</th>
+                    </tr></thead>
+                    <tbody id="tabla-asistencia-body"><tr><td colspan="6" style="text-align:center;padding:40px;">Selecciona una fecha</td></tr></tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top:25px;display:flex;justify-content:flex-end;gap:15px;">
+                <button id="btn-marcar-todos" style="padding:10px 20px;background:#6c757d;color:white;border:none;border-radius:6px;"><i class="fas fa-check-double"></i> Marcar todos presentes</button>
+                <button id="btn-guardar-asistencia" style="padding:10px 30px;background:#1e5799;color:white;border:none;border-radius:6px;"><i class="fas fa-save"></i> Guardar Asistencia</button>
+            </div>
+        </section>
+    </main>
+</div>
+
+
+
+<script src="constantes.js"></script>
+<script src="menu1.js"></script>
+<script src="asistencia-checkin.js"></script>
+<script src="mapa.js"></script>
+<script src="lista.js"></script>
+<script src="guardias.js"></script>
+</body>
+</html>
