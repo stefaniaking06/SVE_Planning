@@ -82,28 +82,51 @@
 
     <main class="content">
         <!-- Dashboard -->
-                <section id="dashboard" class="section active">
+        <section id="dashboard" class="section active">
             <h2 class="section-title"><i class="fas fa-home"></i> Inicio</h2>
-            
-            <div style="text-align: center; padding: 20px 20px 0;">
-                <h2 style="color: var(--azul-500); margin-bottom: 10px;">¡Bienvenido al Sistema!</h2>
-                <p style="color: var(--azul-500); max-width: 500px; margin: 0 auto;">
-                    Utiliza el menú lateral para gestionar asistencias, asignar salones y organizar guardias.
-                </p>
+
+            <!-- Bienvenida + reloj -->
+            <div class="inicio-hero">
+                <div>
+                    <p class="inicio-saludo" id="inicio-saludo">¡Hola!</p>
+                    <h3 class="inicio-titulo">Bienvenido al Sistema</h3>
+                    <p class="inicio-texto">Usa el menú lateral para gestionar asistencias, asignar salones y organizar guardias.</p>
+                </div>
+                <div class="inicio-reloj">
+                    <span id="reloj">00:00:00</span>
+                    <small id="inicio-fecha">-</small>
+                </div>
             </div>
-            
-            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px;">
-                <div style="text-align: center; padding: 20px; background: var(--azul-50); border-radius: 12px; min-width: 120px;">
-                    <div style="font-size: 28px; font-weight: bold; color: var(--azul-500);" id="total-personas-dash">0</div>
-                    <div style="font-size: 12px; color: var(--azul-500);">Marcaron asistencia</div>
+
+            <!-- Resumen del día -->
+            <div class="inicio-stats">
+                <div class="stat">
+                    <i class="fas fa-user-check"></i>
+                    <div>
+                        <strong id="total-personas-dash">0</strong>
+                        <span>Asistieron</span>
+                    </div>
                 </div>
-                <div style="text-align: center; padding: 20px; background: var(--azul-50); border-radius: 12px; min-width: 120px;">
-                    <div style="font-size: 28px; font-weight: bold; color: var(--azul-400);" id="total-pendientes-dash">0</div>
-                    <div style="font-size: 12px; color: var(--azul-500);">Pendientes</div>
+                <div class="stat">
+                    <i class="fas fa-hourglass-half"></i>
+                    <div>
+                        <strong id="total-pendientes-dash">0</strong>
+                        <span>Pendientes</span>
+                    </div>
                 </div>
-                <div style="text-align: center; padding: 20px; background: var(--azul-50); border-radius: 12px; min-width: 120px;">
-                    <div style="font-size: 28px; font-weight: bold; color: var(--azul-400);" id="fecha-dash">-</div>
-                    <div style="font-size: 12px; color: var(--azul-500);">Fecha actual</div>
+                <div class="stat">
+                    <i class="fas fa-user-times"></i>
+                    <div>
+                        <strong id="total-ausentes-dash">0</strong>
+                        <span>Ausentes</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <strong id="total-guardias-dash">0</strong>
+                        <span>Guardias hoy</span>
+                    </div>
                 </div>
             </div>
 
@@ -128,41 +151,12 @@
                 <div class="cal-tarjeta cal-panel">
                     <div class="cal-panel-header">
                         <h3 id="cal-dia-seleccionado">-</h3>
-                        <span id="reloj" class="cal-reloj">00:00:00</span>
+                        <i class="fas fa-calendar-alt"></i>
                     </div>
                     <div id="cal-eventos"></div>
                 </div>
             </div>
         </section>
-
-        <script>
-            function actualizarDashboardSimple() {
-                if (window.asistenciaCheckin) {
-                    const teachers = ['Ana García', 'Luis Martínez', 'Martha Rodríguez', 'Javier López'];
-                    const asistentes = ['Carlos Pérez', 'Sofía Ramírez', 'María González', 'José Hernández', 'Laura Flores'];
-                    let presentes = 0;
-                    [...teachers, ...asistentes].forEach(p => {
-                        if (window.asistenciaCheckin.estaDisponible(p)) presentes++;
-                    });
-                    document.getElementById('total-personas-dash').innerText = presentes;
-                    document.getElementById('total-pendientes-dash').innerText = 9 - presentes;
-                }
-                const hoy = new Date();
-                document.getElementById('fecha-dash').innerText = hoy.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit' });
-            }
-            
-            // Ejecutar al cargar
-            setTimeout(actualizarDashboardSimple, 500);
-            
-            // Actualizar cada vez que se marque asistencia (opcional)
-            if (window.asistenciaCheckin) {
-                const originalMarcar = window.asistenciaCheckin.marcarAsistencia;
-                window.asistenciaCheckin.marcarAsistencia = function(nombre, tipo) {
-                    originalMarcar(nombre, tipo);
-                    setTimeout(actualizarDashboardSimple, 100);
-                };
-            }
-        </script>
 
         <!-- Mapa -->
         <section id="mapa" class="section">
