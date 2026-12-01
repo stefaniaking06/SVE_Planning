@@ -1,5 +1,5 @@
 // ===== ASISTENCIA CHECK-IN =====
-console.log('🚀 asistencia-checkin.js - INICIO');
+console.log('asistencia-checkin.js - INICIO');
 
 let asistenciasHoy = {};
 
@@ -29,7 +29,7 @@ function getEstadoAsistencia(nombre) {
 function marcarAsistencia(nombre, tipo, fecha = fechaHoy()) {
     window.bd.guardarAsistencia({ fecha, nombre, estado: 'presente', hora: new Date().toLocaleTimeString() });
     cargarAsistenciasGuardadas();
-    console.log(`✅ ${nombre} marcó asistencia`);
+    console.log(`${nombre} marcó asistencia`);
     
     if (typeof window.refrescarMapaConDisponibles === 'function') {
         window.refrescarMapaConDisponibles();
@@ -46,7 +46,7 @@ function marcarAsistencia(nombre, tipo, fecha = fechaHoy()) {
 function reportarAusencia(nombre, tipo, justificacion, fecha = fechaHoy()) {
     window.bd.guardarAsistencia({ fecha, nombre, estado: 'ausente', justificacion });
     cargarAsistenciasGuardadas();
-    console.log(`📝 ${nombre} reportó ausencia`);
+    console.log(`${nombre} reportó ausencia`);
     
     if (typeof window.refrescarMapaConDisponibles === 'function') {
         window.refrescarMapaConDisponibles();
@@ -92,4 +92,4 @@ window.asistenciaCheckin = {
     marcarAsistencia, reportarAusencia, estaDisponible, getEstadoAsistencia, mostrarModalAusencia
 };
 
-console.log('✅ asistencia-checkin.js cargado');
+console.log('asistencia-checkin.js cargado');

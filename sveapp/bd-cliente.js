@@ -36,4 +36,4 @@ window.bd = {
   guardarGuardias: (fecha, asignaciones) => pedirBD('guardarGuardias', { fecha, asignaciones })
 };
 
-console.log('✅ bd-cliente.js cargado');
+console.log('bd-cliente.js cargado');

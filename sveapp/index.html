@@ -143,7 +143,7 @@
         // ===== FUNCIONES DE USUARIOS (tabla "coordinadores" en la base de datos) =====
         function registrarUsuario(usuario, password) {
             if (!window.bd.registrarCoordinador(usuario, password)) {
-                alert('❌ El usuario ya existe');
+                alert('El usuario ya existe');
                 return false;
             }
             return true;
@@ -155,7 +155,7 @@
 
         function recuperarContraseña(usuario) {
             // Las contraseñas se guardan cifradas (hash), así que no se pueden mostrar.
-            alert('🔐 Por seguridad las contraseñas están cifradas. Pide a otro coordinador o al administrador que te cree una cuenta nueva.');
+            alert('Por seguridad las contraseñas están cifradas. Pide a otro coordinador o al administrador que te cree una cuenta nueva.');
         }
 
         // ===== EVENTO LOGIN =====
@@ -165,7 +165,7 @@
             const password = document.getElementById('password').value;
             
             if (usuario === '' || password === '') {
-                alert('❌ Completa todos los campos');
+                alert('Completa todos los campos');
                 return;
             }
             
@@ -173,7 +173,7 @@
                 localStorage.setItem('usuarioActual', usuario);
                 window.location.href = 'menu1.html';
             } else {
-                alert('❌ Usuario o contraseña incorrectos');
+                alert('Usuario o contraseña incorrectos');
             }
         });
 
@@ -185,15 +185,15 @@
             const confirm = document.getElementById('confirm-password').value;
             
             if (!usuario || !password) {
-                alert('❌ Completa todos los campos');
+                alert('Completa todos los campos');
                 return;
             }
             if (password !== confirm) {
-                alert('❌ Las contraseñas no coinciden');
+                alert('Las contraseñas no coinciden');
                 return;
             }
             if (password.length < 4) {
-                alert('❌ La contraseña debe tener al menos 4 caracteres');
+                alert('La contraseña debe tener al menos 4 caracteres');
                 return;
             }
             if (registrarUsuario(usuario, password)) {
@@ -203,7 +203,7 @@
                 setTimeout(() => {
                     document.getElementById('usuario').focus();
                 }, 100);
-                alert('✅ Usuario creado. Ahora inicia sesión.');
+                alert('Usuario creado. Ahora inicia sesión.');
             }
         });
 

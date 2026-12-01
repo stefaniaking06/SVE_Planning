@@ -80,7 +80,7 @@ function refrescarMapaConDisponibles(intentos = 0) {
     
     if (listTeachers) {
         if (teachersDisponibles.length === 0) {
-            listTeachers.innerHTML = '<li style="color: #999; text-align: center;">❌ No hay teachers disponibles</li>';
+            listTeachers.innerHTML = '<li style="color: #999; text-align: center;">No hay teachers disponibles</li>';
         } else {
             listTeachers.innerHTML = '';
             teachersDisponibles.forEach(teacher => {
@@ -262,10 +262,10 @@ function configurarTooltips() {
             const data = window.ocupacion[e.target.id];
             let text = `<b>${e.target.id}</b><br>`;
             if (!data || (!data.teacher && (!data.asistentes || data.asistentes.length === 0))) {
-                text += '📌 Libre';
+                text += 'Libre';
             } else {
                 if (data.teacher) text += `Teacher: ${data.teacher}<br>`;
-                if (data.asistentes && data.asistentes.length > 0) text += `👥 Aides: ${data.asistentes.join(', ')}`;
+                if (data.asistentes && data.asistentes.length > 0) text += `Aides: ${data.asistentes.join(', ')}`;
             }
             tooltip.innerHTML = text;
             tooltip.style.display = 'block';

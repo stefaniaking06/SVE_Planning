@@ -13,4 +13,4 @@ function recargarPersonal() {
 recargarPersonal();
 window.recargarPersonal = recargarPersonal;
 
-console.log('✅ constantes.js cargado');
+console.log('constantes.js cargado');

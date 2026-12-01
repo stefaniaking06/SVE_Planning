@@ -80,7 +80,7 @@ function asignarGuardia(zonaId) {
     
     // Verificar límite máximo
     if (zona.asignados.length >= zona.max) {
-        alert(`⚠️ ${zona.nombre} ya tiene ${zona.max} Teacher Aides asignados. Máximo alcanzado.`);
+        alert(`${zona.nombre} ya tiene ${zona.max} Teacher Aides asignados. Máximo alcanzado.`);
         select.value = '';
         return;
     }
@@ -186,4 +186,4 @@ window.asignarGuardia = asignarGuardia;
 window.quitarGuardia = quitarGuardia;
 window.refrescarGuardias = refrescarGuardias;
 
-console.log('✅ guardias.js cargado');
+console.log('guardias.js cargado');

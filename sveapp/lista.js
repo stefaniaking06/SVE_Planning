@@ -41,13 +41,13 @@ function renderizarTablaAsistencia() {
     asignaciones.forEach((a, i) => {
         html += `<tr>
             <td style="padding:12px">${i+1}</td>
-            <td style="padding:12px">${a.tipo === 'teacher' ? '👩‍🏫' : '👥'} ${escapeHtml(a.nombre)}</td>
+            <td style="padding:12px">${escapeHtml(a.nombre)}</td>
             <td style="padding:12px">${a.tipo === 'teacher' ? 'Teacher' : 'Teacher Aide'}</td>
             <td style="padding:12px">${a.salon}</td>
             <td style="padding:12px;text-align:center">
                 <div style="display:flex;gap:20px;justify-content:center">
-                    <label style="cursor:pointer"><input type="radio" name="asistencia-${i}" value="presente" ${a.asistencia === true ? 'checked' : ''} onchange="actualizarAsistencia(${i}, true)"> ✅ Presente</label>
-                    <label style="cursor:pointer"><input type="radio" name="asistencia-${i}" value="ausente" ${a.asistencia === false ? 'checked' : ''} onchange="actualizarAsistencia(${i}, false)"> ❌ Ausente</label>
+                    <label style="cursor:pointer"><input type="radio" name="asistencia-${i}" value="presente" ${a.asistencia === true ? 'checked' : ''} onchange="actualizarAsistencia(${i}, true)"> Presente</label>
+                    <label style="cursor:pointer"><input type="radio" name="asistencia-${i}" value="ausente" ${a.asistencia === false ? 'checked' : ''} onchange="actualizarAsistencia(${i}, false)"> Ausente</label>
                 </div>
             </td>
             <td style="padding:12px"><input type="text" placeholder="Observacion" value="${escapeHtml(a.observaciones || '')}" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd" onchange="actualizarObservacion(${i}, this.value)"></td>
@@ -143,4 +143,4 @@ document.addEventListener('DOMContentLoaded', () => {
     renderizarTablaAsistencia();
 });
 
-console.log('✅ lista.js cargado');
+console.log('lista.js cargado');
