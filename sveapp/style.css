@@ -12,7 +12,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #fffd7e;
+    background-color: #f5eedd;
 }
 
 .container {
@@ -154,7 +154,7 @@ body {
     font-weight: 600;
     letter-spacing: 1px;
     border-radius: 6px;
-    background-color: #f7e349;
+    background-color: #16587b;
     cursor: pointer;
     transition: all 0.3s ease;
     width: 100%;
