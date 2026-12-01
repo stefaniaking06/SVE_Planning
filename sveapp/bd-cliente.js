@@ -30,6 +30,7 @@ window.bd = {
   // Mapa
   obtenerOcupacion: () => pedirBD('obtenerOcupacion'),
   guardarOcupacion: (ocupacion) => pedirBD('guardarOcupacion', { ocupacion }),
+  diasConRegistros: (desde, hasta) => pedirBD('diasConRegistros', { desde, hasta }),
 
   // Guardias
   guardiasDelDia: (fecha) => pedirBD('guardiasDelDia', { fecha }),
