@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="paleta.css">
     <link rel="stylesheet" href="stylemenu1.css">
     <link rel="stylesheet" href="mapa.css">
+    <link rel="stylesheet" href="calendario.css">
     <style>
         .mapa-wrapper {
             display: flex !important;
@@ -106,6 +107,33 @@
                     <div style="font-size: 12px; color: var(--azul-500);">Fecha actual</div>
                 </div>
             </div>
+
+            <!-- Calendario-->
+                <div class="cal-contenedor">
+                    <div class="cal-tarjeta">
+                        <div class="cal-header">
+                            <button id="cal-anterior"><i class="fas fa-chevron-left"></i></button>
+                            <h3 id="cal-titulo">Mes Año</h3>
+                            <button id="cal-siguiente"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="cal-semana">
+                            <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+                        </div>
+                        <div class="cal-dias" id="cal-dias"></div>
+                        <div class="cal-footer">
+                            <button id="cal-hoy"><i class="fas fa-calendar-day"></i> Hoy</button>
+                            <span><span class="cal-punto"></span> Con registros</span>
+                        </div>
+                    </div>
+
+                    <div class="cal-tarjeta cal-panel">
+                        <div class="cal-panel-header">
+                            <h3 id="cal-dia-seleccionado">-</h3>
+                            <span id="reloj" class="cal-reloj">00:00:00</span>
+                        </div>
+                        <div id="cal-eventos"></div>
+                    </div>
+                </div>
         </section>
 
         <script>
@@ -356,6 +384,7 @@
 
 <script src="bd-cliente.js"></script>
 <script src="constantes.js"></script>
+<script src="calendario.js"></script>
 <script src="menu1.js"></script>
 <script src="asistencia-checkin.js"></script>
 <script src="mapa.js"></script>
