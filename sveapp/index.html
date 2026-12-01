@@ -88,6 +88,7 @@
       </div>
     </div>
 
+    <script src="bd-cliente.js"></script>
     <script>
         // ===== MOSTRAR/OCULTAR CONTRASEÑA =====
         const container = document.querySelector(".container");
@@ -139,46 +140,22 @@
             container.classList.remove("active");
         });
 
-        // ===== FUNCIONES DE USUARIOS =====
-        function obtenerUsuarios() {
-            const usuarios = localStorage.getItem('usuarios_sve');
-            if (usuarios) {
-                return JSON.parse(usuarios);
-            } else {
-                const defaultUsers = [{ usuario: 'fanny', password: '12345' }];
-                localStorage.setItem('usuarios_sve', JSON.stringify(defaultUsers));
-                return defaultUsers;
-            }
-        }
-
-        function guardarUsuarios(usuarios) {
-            localStorage.setItem('usuarios_sve', JSON.stringify(usuarios));
-        }
-
+        // ===== FUNCIONES DE USUARIOS (tabla "coordinadores" en la base de datos) =====
         function registrarUsuario(usuario, password) {
-            const usuarios = obtenerUsuarios();
-            if (usuarios.find(u => u.usuario === usuario)) {
+            if (!window.bd.registrarCoordinador(usuario, password)) {
                 alert('❌ El usuario ya existe');
                 return false;
             }
-            usuarios.push({ usuario: usuario, password: password });
-            guardarUsuarios(usuarios);
             return true;
         }
 
         function validarLogin(usuario, password) {
-            const usuarios = obtenerUsuarios();
-            return usuarios.find(u => u.usuario === usuario && u.password === password) !== undefined;
+            return window.bd.validarLogin(usuario, password);
         }
 
         function recuperarContraseña(usuario) {
-            const usuarios = obtenerUsuarios();
-            const encontrado = usuarios.find(u => u.usuario === usuario);
-            if (encontrado) {
-                alert(`🔐 Tu contraseña es: ${encontrado.password}`);
-            } else {
-                alert('❌ Usuario no encontrado');
-            }
+            // Las contraseñas se guardan cifradas (hash), así que no se pueden mostrar.
+            alert('🔐 Por seguridad las contraseñas están cifradas. Pide a otro coordinador o al administrador que te cree una cuenta nueva.');
         }
 
         // ===== EVENTO LOGIN =====
