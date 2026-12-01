@@ -4,7 +4,7 @@ console.log('asistencia-checkin.js - INICIO');
 let asistenciasHoy = {};
 
 function fechaHoy() {
-    return new Date().toISOString().split('T')[0];
+    return fechaLocal();
 }
 
 // Carga las asistencias de hoy desde la base de datos (tabla "asistencias")

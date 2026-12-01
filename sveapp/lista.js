@@ -132,7 +132,7 @@ function exportarAExcel() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = fechaLocal();
     document.getElementById('asistencia-fecha').value = hoy;
     document.getElementById('btn-filtrar-asistencia')?.addEventListener('click', renderizarTablaAsistencia);
     document.getElementById('btn-exportar-excel')?.addEventListener('click', exportarAExcel);

@@ -7,7 +7,7 @@ const ZONAS_GUARDIA = {
 };
 
 function cargarGuardiasGuardadas() {
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = fechaLocal();
     const asignaciones = window.bd.guardiasDelDia(hoy);
     for (const [zona, asignados] of Object.entries(asignaciones)) {
         if (ZONAS_GUARDIA[zona]) ZONAS_GUARDIA[zona].asignados = asignados;
@@ -16,7 +16,7 @@ function cargarGuardiasGuardadas() {
 }
 
 function guardarGuardias() {
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = fechaLocal();
     const asignaciones = {};
     for (const [zona, data] of Object.entries(ZONAS_GUARDIA)) {
         if (data.asignados.length > 0) asignaciones[zona] = data.asignados;
@@ -131,7 +131,7 @@ function actualizarInterfazGuardias() {
 }
 
 function actualizarResumenGuardias() {
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = fechaLocal();
     document.getElementById('guardia-fecha').innerText = hoy;
     const disponibles = obtenerAsistentesDisponibles();
     document.getElementById('total-asistentes-disponibles').innerText = disponibles.length;
@@ -144,7 +144,7 @@ function actualizarResumenGuardias() {
 }
 
 function exportarGuardiasExcel() {
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = fechaLocal();
     const datos = [];
     for (const [id, data] of Object.entries(ZONAS_GUARDIA)) {
         if (data.asignados.length > 0) {
