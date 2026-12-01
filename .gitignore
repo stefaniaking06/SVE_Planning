@@ -1,0 +1,6 @@
+# Dependencias: se reinstalan con "npm install", no van en git
+node_modules/
+
+# Archivos de sistema
+Thumbs.db
+.DS_Store
