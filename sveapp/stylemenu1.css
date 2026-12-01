@@ -587,3 +587,102 @@ button:hover {
     outline: none;
     border-color: var(--azul-400);
 }
+
+/* ===== PANEL DE ASIGNACIÓN: rol del puesto, ocupante y leyenda ===== */
+.asig-lugar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+}
+
+.asig-rol {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.asig-rol.teacher {
+    background: var(--color-teacher-claro);
+    color: #8A6700;
+    border: 1px solid var(--color-teacher);
+}
+
+.asig-rol.aide {
+    background: var(--color-aide-claro);
+    color: #A8305F;
+    border: 1px solid var(--color-aide);
+}
+
+.asig-ocupante {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    font-size: 13px;
+}
+
+.asig-ocupante.libre {
+    color: var(--azul-400);
+    font-style: italic;
+}
+
+.asig-quitar {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 6px;
+    background: var(--color-peligro);
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Lista que no corresponde al puesto elegido */
+.mapa-wrapper .mapa-panel ul.asig-bloqueada {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* Nombres con el color de su rol */
+#lista-teachers .asig-persona {
+    border-left: 4px solid var(--color-teacher);
+}
+
+#lista-asistentes .asig-persona {
+    border-left: 4px solid var(--color-aide);
+}
+
+/* Leyenda */
+.asig-leyenda {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--azul-500);
+}
+
+.asig-leyenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.punto-leyenda {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px var(--azul-200);
+}
+
+.punto-leyenda.teacher { background: var(--color-teacher); }
+.punto-leyenda.aide { background: var(--color-aide); }
+.punto-leyenda.libre-teacher { background: var(--color-teacher-claro); box-shadow: 0 0 0 1px var(--color-teacher); }
+.punto-leyenda.libre-aide { background: var(--color-aide-claro); box-shadow: 0 0 0 1px var(--color-aide); }

@@ -125,8 +125,49 @@ function refrescarMapaConDisponibles(intentos = 0) {
     }
 }
 
+// ----- Reglas de los puestos -----
+// Cada salón tiene 3 puntos: el puesto 1 es para el Teacher
+// y los puestos 2 y 3 son para Teacher Aides. Un punto = una persona.
+function rolDelPuesto(lugar) {
+    return lugar.endsWith('-1') ? 'teacher' : 'asistente';
+}
+
+function salonDelPuesto(lugar) {
+    return lugar.slice(0, lugar.lastIndexOf('-'));   // "call-lab-2" -> "call-lab"
+}
+
+function numeroDelPuesto(lugar) {
+    return lugar.slice(lugar.lastIndexOf('-') + 1);
+}
+
+// Quién está en un punto (o null)
+function personaEnPuesto(lugar) {
+    const data = window.ocupacion[lugar];
+    if (!data) return null;
+    return data.teacher || (data.asistentes && data.asistentes[0]) || null;
+}
+
+// Convierte datos viejos (varias personas en un punto) a la regla nueva
+function normalizarOcupacion() {
+    let cambio = false;
+    for (const [lugar, data] of Object.entries(window.ocupacion)) {
+        const limpio = rolDelPuesto(lugar) === 'teacher'
+            ? { teacher: data.teacher || null, asistentes: [] }
+            : { teacher: null, asistentes: (data.asistentes || []).slice(0, 1) };
+        if (!limpio.teacher && !limpio.asistentes.length) {
+            delete window.ocupacion[lugar];
+            cambio = true;
+        } else if (JSON.stringify(limpio) !== JSON.stringify(data)) {
+            window.ocupacion[lugar] = limpio;
+            cambio = true;
+        }
+    }
+    return cambio;
+}
+
 function cargarAsignacionesGuardadas() {
     window.ocupacion = window.bd.obtenerOcupacion();
+    if (normalizarOcupacion()) window.bd.guardarOcupacion(window.ocupacion);
     sincronizarPersonasUsadas();
     actualizarIndicadoresMapa();
 }
@@ -136,25 +177,49 @@ function guardarAsignaciones() {
     sincronizarPersonasUsadas();
 }
 
+// Pinta cada punto: amarillo = Teacher, rosa = Teacher Aide (claro si está libre)
 function actualizarIndicadoresMapa() {
-    for (const [lugar, data] of Object.entries(window.ocupacion)) {
-        const el = document.getElementById(lugar);
-        if (el) {
-            if (data.teacher && data.asistentes.length > 0) {
-                el.style.backgroundColor = 'var(--azul-500)';
-                el.style.boxShadow = '0 0 8px var(--azul-500)';
-            } else if (data.teacher) {
-                el.style.backgroundColor = 'var(--azul-400)';
-                el.style.boxShadow = '0 0 8px var(--azul-400)';
-            } else if (data.asistentes.length > 0) {
-                el.style.backgroundColor = 'var(--azul-300)';
-                el.style.boxShadow = '0 0 8px var(--azul-300)';
-            } else {
-                el.style.backgroundColor = 'var(--azul-200)';
-                el.style.boxShadow = 'none';
-            }
-        }
+    document.querySelectorAll('.circulo').forEach(el => {
+        const lugar = el.id;
+        el.style.backgroundColor = '';
+        el.style.boxShadow = '';
+        el.classList.toggle('puesto-teacher', rolDelPuesto(lugar) === 'teacher');
+        el.classList.toggle('puesto-aide', rolDelPuesto(lugar) !== 'teacher');
+        el.classList.toggle('ocupado', !!personaEnPuesto(lugar));
+        el.classList.toggle('seleccionado', lugar === window.lugarSeleccionado);
+    });
+}
+
+// Atenúa la lista que no corresponde al puesto seleccionado
+function actualizarListasSegunPuesto() {
+    const rol = window.lugarSeleccionado ? rolDelPuesto(window.lugarSeleccionado) : null;
+    document.getElementById('lista-teachers')?.classList.toggle('asig-bloqueada', rol === 'asistente');
+    document.getElementById('lista-asistentes')?.classList.toggle('asig-bloqueada', rol === 'teacher');
+}
+
+function mostrarInfoLugar() {
+    const infoLugar = document.getElementById('infoLugar');
+    if (!infoLugar) return;
+    const lugar = window.lugarSeleccionado;
+    if (!lugar) {
+        infoLugar.innerText = 'Selecciona un lugar';
+        return;
     }
+    const esTeacher = rolDelPuesto(lugar) === 'teacher';
+    const persona = personaEnPuesto(lugar);
+    infoLugar.innerHTML = `<strong>Salón ${salonDelPuesto(lugar)}</strong> · Puesto ${numeroDelPuesto(lugar)}
+        <span class="asig-rol ${esTeacher ? 'teacher' : 'aide'}">${esTeacher ? 'Teacher' : 'Teacher Aide'}</span>
+        ${persona
+            ? `<span class="asig-ocupante">Ocupado por <strong>${persona}</strong>
+                 <button class="asig-quitar" onclick="quitarAsignacion('${lugar}')"><i class="fas fa-times"></i> Quitar</button></span>`
+            : `<span class="asig-ocupante libre">Libre: elige un ${esTeacher ? 'Teacher' : 'Teacher Aide'} de la lista</span>`}`;
+}
+
+function limpiarSeleccion() {
+    window.lugarSeleccionado = null;
+    mostrarInfoLugar();
+    actualizarListasSegunPuesto();
+    actualizarIndicadoresMapa();
 }
 
 function iniciarMapa() {
@@ -167,116 +232,112 @@ function iniciarMapa() {
             }
         });
     }
+    actualizarIndicadoresMapa();
     configurarTooltips();
 }
 
 function cambiarPiso(piso) {
     const mapaImg = document.getElementById('mapa-img');
     if (mapaImg) mapaImg.src = piso + '.png';
-    
+
     const piso1 = document.getElementById('piso1');
     const piso2 = document.getElementById('piso2');
     const piso3 = document.getElementById('piso3');
-    
+
     if (piso1) piso1.style.display = 'none';
     if (piso2) piso2.style.display = 'none';
     if (piso3) piso3.style.display = 'none';
-    
+
     const pisoSeleccionado = document.getElementById('piso' + piso);
     if (pisoSeleccionado) pisoSeleccionado.style.display = 'block';
-    
+
     const overlay = document.getElementById('overlayMapa');
     if (overlay) overlay.style.display = 'none';
-    
+
     setTimeout(configurarTooltips, 100);
 }
 
 function mostrar(salon, numero) {
     window.lugarSeleccionado = salon + '-' + numero;
-    const infoLugar = document.getElementById('infoLugar');
-    if (infoLugar) {
-        infoLugar.innerHTML = `<strong>Seleccionado:</strong> Salón ${salon} (Puesto ${numero})`;
-    }
+    mostrarInfoLugar();
+    actualizarListasSegunPuesto();
+    actualizarIndicadoresMapa();
 }
 
 function asignar(nombre, tipo) {
-    console.log('asignar llamado:', nombre, tipo, 'lugar:', window.lugarSeleccionado);
-    
-    if (!window.lugarSeleccionado) {
-        alert(' Primero selecciona un salón en el mapa');
+    const lugar = window.lugarSeleccionado;
+    if (!lugar) {
+        alert('Primero selecciona un punto del salón en el mapa');
         return;
     }
-    
+
+    const rol = rolDelPuesto(lugar);
+    if (tipo !== rol) {
+        alert(rol === 'teacher'
+            ? 'El puesto 1 (amarillo) es solo para el Teacher.'
+            : `Los puestos 2 y 3 (rosa) son solo para Teacher Aides.`);
+        return;
+    }
+
     if (!window.asistenciaCheckin) {
         alert('Error: Módulo de asistencia no disponible');
         return;
     }
-    
+
     if (!window.asistenciaCheckin.estaDisponible(nombre)) {
-        alert(` ${nombre} no ha marcado asistencia. Ve a "Listas de Asistencias" primero.`);
+        alert(`${nombre} no ha marcado asistencia. Ve a "Listas de Asistencias" primero.`);
         return;
     }
-    
+
     if (estaUsada(nombre, tipo)) {
-        alert(`${nombre} ya está asignado a otro salón`);
+        alert(`${nombre} ya está asignado a otro puesto`);
         return;
     }
-    
-    if (!window.ocupacion[window.lugarSeleccionado]) {
-        window.ocupacion[window.lugarSeleccionado] = { teacher: null, asistentes: [] };
-    }
-    
-    if (tipo === 'teacher') {
-        const anterior = window.ocupacion[window.lugarSeleccionado].teacher;
-        if (anterior) {
-            const idx = window.personasUsadas.teachers.indexOf(anterior);
-            if (idx !== -1) window.personasUsadas.teachers.splice(idx, 1);
-        }
-        window.ocupacion[window.lugarSeleccionado].teacher = nombre;
-        alert(` ${nombre} asignado como TEACHER`);
-    } else {
-        if (window.ocupacion[window.lugarSeleccionado].asistentes.length >= 2) {
-            alert('Máximo 2 Teacher Aides por salón');
-            return;
-        }
-        window.ocupacion[window.lugarSeleccionado].asistentes.push(nombre);
-        alert(`${nombre} asignado como TEACHER AIDE`);
-    }
-    
-    marcarPersonaUsada(nombre, tipo);
+
+    // Si el punto ya tiene a alguien, se reemplaza (esa persona queda libre)
+    const anterior = personaEnPuesto(lugar);
+    if (anterior && !confirm(`El puesto ya lo tiene ${anterior}. ¿Cambiarlo por ${nombre}?`)) return;
+
+    window.ocupacion[lugar] = tipo === 'teacher'
+        ? { teacher: nombre, asistentes: [] }
+        : { teacher: null, asistentes: [nombre] };
+
     guardarAsignaciones();
-    actualizarIndicadoresMapa();
     refrescarMapaConDisponibles();
-    
-    window.lugarSeleccionado = null;
-    const infoLugar = document.getElementById('infoLugar');
-    if (infoLugar) infoLugar.innerText = 'Selecciona un lugar';
+    limpiarSeleccion();
+}
+
+function quitarAsignacion(lugar) {
+    const persona = personaEnPuesto(lugar);
+    if (!persona) return;
+    if (!confirm(`¿Quitar a ${persona} del salón ${salonDelPuesto(lugar)}?`)) return;
+    delete window.ocupacion[lugar];
+    guardarAsignaciones();
+    refrescarMapaConDisponibles();
+    mostrarInfoLugar();
+    actualizarIndicadoresMapa();
 }
 
 function configurarTooltips() {
     const tooltip = document.getElementById('tooltip');
     if (!tooltip) return;
-    
+
     document.querySelectorAll('.circulo').forEach(c => {
-        const move = (e) => {
-            const data = window.ocupacion[e.target.id];
-            let text = `<b>${e.target.id}</b><br>`;
-            if (!data || (!data.teacher && (!data.asistentes || data.asistentes.length === 0))) {
-                text += 'Libre';
-            } else {
-                if (data.teacher) text += `Teacher: ${data.teacher}<br>`;
-                if (data.asistentes && data.asistentes.length > 0) text += `Aides: ${data.asistentes.join(', ')}`;
-            }
-            tooltip.innerHTML = text;
+        if (c.dataset.tooltip) return;          // no repetir los eventos
+        c.dataset.tooltip = '1';
+        c.addEventListener('mousemove', (e) => {
+            const lugar = e.target.id;
+            const salon = salonDelPuesto(lugar);
+            const puestos = [1, 2, 3].map(n => personaEnPuesto(`${salon}-${n}`));
+            const aides = puestos.slice(1).filter(Boolean).length;
+            tooltip.innerHTML = `<b>Salón ${salon}</b><br>
+                Teacher: ${puestos[0] || '<i>falta</i>'}<br>
+                Aides (${aides}/2): ${puestos.slice(1).filter(Boolean).join(', ') || '<i>ninguno</i>'}`;
             tooltip.style.display = 'block';
             tooltip.style.left = (e.pageX + 10) + 'px';
             tooltip.style.top = (e.pageY + 10) + 'px';
-        };
-        const leave = () => tooltip.style.display = 'none';
-        c.removeEventListener('mousemove', move);
-        c.removeEventListener('mouseleave', leave);
-        c.addEventListener('mousemove', move);
-        c.addEventListener('mouseleave', leave);
+        });
+        c.addEventListener('mouseleave', () => tooltip.style.display = 'none');
     });
 }
 
@@ -300,6 +361,7 @@ window.ocultarOverlay = () => document.getElementById('overlayMapa').style.displ
 window.cambiarPiso = cambiarPiso;
 window.mostrar = mostrar;
 window.asignar = asignar;
+window.quitarAsignacion = quitarAsignacion;
 window.refrescarMapaConDisponibles = refrescarMapaConDisponibles;
 
 console.log('mapa.js cargado');

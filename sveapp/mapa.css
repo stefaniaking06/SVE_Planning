@@ -94,3 +94,35 @@ body {
 .mapa-panel h3, .mapa-panel h4 {
     color: var(--azul-500);
 }
+
+/* ===== PUESTOS DEL MAPA: amarillo = Teacher, rosa = Teacher Aide ===== */
+/* Libre: relleno claro con borde del color del rol. Ocupado: color fuerte. */
+.contenedor .circulo.puesto-teacher {
+    background: var(--color-teacher-claro);
+    border-color: var(--color-teacher);
+}
+
+.contenedor .circulo.puesto-aide {
+    background: var(--color-aide-claro);
+    border-color: var(--color-aide);
+}
+
+.contenedor .circulo.puesto-teacher.ocupado {
+    background: var(--color-teacher);
+    border-color: white;
+    box-shadow: 0 0 8px var(--color-teacher);
+}
+
+.contenedor .circulo.puesto-aide.ocupado {
+    background: var(--color-aide);
+    border-color: white;
+    box-shadow: 0 0 8px var(--color-aide);
+}
+
+/* Punto seleccionado */
+.contenedor .circulo.seleccionado {
+    transform: scale(1.4);
+    outline: 3px solid var(--azul-500);
+    outline-offset: 1px;
+    z-index: 5;
+}

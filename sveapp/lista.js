@@ -5,7 +5,7 @@ let filasActuales = [];
 // Busca en el mapa (window.ocupacion) el salón donde está asignada una persona
 function salonDe(nombre) {
     for (const [lugar, datos] of Object.entries(window.ocupacion || {})) {
-        if (datos.teacher === nombre || (datos.asistentes || []).includes(nombre)) return lugar;
+        if (datos.teacher === nombre || (datos.asistentes || []).includes(nombre)) return lugar.slice(0, lugar.lastIndexOf('-'));
     }
     return null;
 }
@@ -177,6 +177,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btn-marcar-todos')?.addEventListener('click', marcarTodosPresentes);
     document.getElementById('asistencia-fecha')?.addEventListener('change', renderizarTablaAsistencia);
     document.getElementById('asistencia-tipo')?.addEventListener('change', renderizarTablaAsistencia);
+    // Al entrar a la sección, refrescar (por si cambió algo en el mapa o en el Inicio)
+    document.querySelector('.menu a[data-section="listas"]')?.addEventListener('click', renderizarTablaAsistencia);
     renderizarTablaAsistencia();
 });
 

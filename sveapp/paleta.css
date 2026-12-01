@@ -22,6 +22,12 @@
     --color-texto-suave: var(--azul-400);
     --color-blanco: #FFFFFF;
 
+    /* Colores de los puestos del mapa */
+    --color-teacher: #F2B705;        /* amarillo: Teacher (puesto 1) */
+    --color-teacher-claro: #FFF4CC;
+    --color-aide: #E8679A;           /* rosa: Teacher Aide (puestos 2 y 3) */
+    --color-aide-claro: #FCE4EE;
+
     /* Rojo solo para acciones peligrosas (quitar, reportar ausencia) */
     --color-peligro: #C0392B;
 
