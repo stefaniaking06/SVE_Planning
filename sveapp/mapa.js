@@ -80,14 +80,14 @@ function refrescarMapaConDisponibles(intentos = 0) {
     
     if (listTeachers) {
         if (teachersDisponibles.length === 0) {
-            listTeachers.innerHTML = '<li style="color: var(--azul-400); text-align: center;">No hay teachers disponibles</li>';
+            listTeachers.innerHTML = '<li class="asig-vacio">No hay teachers disponibles</li>';
         } else {
             listTeachers.innerHTML = '';
             teachersDisponibles.forEach(teacher => {
                 const li = document.createElement('li');
                 li.textContent = teacher;
                 li.onclick = () => window.asignar(teacher, 'teacher');
-                li.style.cssText = 'padding:8px 12px;margin:4px 0;border-radius:6px;cursor:pointer;background:var(--azul-50);border:1px solid var(--azul-200)';
+                li.className = 'asig-persona';
                 listTeachers.appendChild(li);
             });
         }
@@ -95,14 +95,14 @@ function refrescarMapaConDisponibles(intentos = 0) {
     
     if (listAsistentes) {
         if (asistentesDisponibles.length === 0) {
-            listAsistentes.innerHTML = '<li style="color: var(--azul-400); text-align: center;"> No hay teacher aides disponibles</li>';
+            listAsistentes.innerHTML = '<li class="asig-vacio">No hay teacher aides disponibles</li>';
         } else {
             listAsistentes.innerHTML = '';
             asistentesDisponibles.forEach(asistente => {
                 const li = document.createElement('li');
                 li.textContent = asistente;
                 li.onclick = () => window.asignar(asistente, 'asistente');
-                li.style.cssText = 'padding:8px 12px;margin:4px 0;border-radius:6px;cursor:pointer;background:var(--azul-50);border:1px solid var(--azul-200)';
+                li.className = 'asig-persona';
                 listAsistentes.appendChild(li);
             });
         }
@@ -117,7 +117,7 @@ function refrescarMapaConDisponibles(intentos = 0) {
         if (!infoDiv) {
             infoDiv = document.createElement('div');
             infoDiv.id = 'info-disponibles-mapa';
-            infoDiv.style.cssText = 'background:var(--azul-50);padding:10px;border-radius:8px;margin-bottom:15px;font-size:12px;color:var(--azul-500);text-align:center';
+            infoDiv.className = 'asig-chip';
             const firstH3 = panel.querySelector('h3');
             if (firstH3) panel.insertBefore(infoDiv, firstH3.nextSibling);
         }

@@ -15,6 +15,10 @@
             z-index: 10 !important;
             position: relative !important;
         }
+        /* Los íconos van encima del campo para que el ojo se pueda presionar */
+        .form .input-field i {
+            z-index: 11;
+        }
         .form.login, .form.signup {
             pointer-events: auto !important;
         }
@@ -32,11 +36,12 @@
       <div class="forms">
         <!-- Formulario de Login -->
         <div class="form login">
+          <div class="form-icono"><i class="uil uil-shield-check"></i></div>
           <span class="title">Acceso a Coordinadores</span>
           <form id="login-form" onsubmit="return false;">
             <div class="input-field">
               <input type="text" id="usuario" placeholder="Usuario" />
-              <i class="uil uil-envelope icon"></i>
+              <i class="uil uil-user icon"></i>
             </div>
             <div class="input-field">
               <input type="password" id="password" placeholder="Contraseña" />
@@ -44,45 +49,47 @@
               <i class="uil uil-eye-slash showHidePw"></i>
             </div>
             <div class="checkbox-text">
-              <a href="#" id="forgot-password" class="text">¿Olvidaste tu contraseña?</a>
+              <a href="#" id="forgot-password" class="text"><i class="uil uil-question-circle"></i> ¿Olvidaste tu contraseña?</a>
             </div>
             <div class="input-field button">
-              <input type="submit" id="btnLogin" value="Acceder" />
+              <button type="submit" id="btnLogin"><i class="uil uil-signin"></i> Acceder</button>
             </div>
           </form>
           <div class="login-signup">
             <span class="text">
               ¿Eres un Coordinador nuevo?
-              <a href="#" class="text signup-link">Crear Cuenta</a>
+              <a href="#" class="text signup-link"><i class="uil uil-user-plus"></i> Crear Cuenta</a>
             </span>
           </div>
         </div>
 
         <!-- Formulario de Registro -->
         <div class="form signup">
+          <div class="form-icono"><i class="uil uil-user-plus"></i></div>
           <span class="title">Crear Cuenta</span>
           <form id="signup-form" onsubmit="return false;">
             <div class="input-field">
               <input type="text" id="new-usuario" placeholder="Usuario" />
-              <i class="uil uil-user"></i>
+              <i class="uil uil-user icon"></i>
             </div>
             <div class="input-field">
               <input type="password" id="new-password" placeholder="Contraseña" />
               <i class="uil uil-lock icon"></i>
+              <i class="uil uil-eye-slash showHidePw"></i>
             </div>
             <div class="input-field">
               <input type="password" id="confirm-password" placeholder="Confirmar contraseña" />
-              <i class="uil uil-lock icon"></i>
+              <i class="uil uil-check-circle icon"></i>
               <i class="uil uil-eye-slash showHidePw"></i>
             </div>
             <div class="input-field button">
-              <input type="submit" id="btnRegister" value="Registrar" />
+              <button type="submit" id="btnRegister"><i class="uil uil-user-check"></i> Registrar</button>
             </div>
           </form>
           <div class="login-signup">
             <span class="text">
               ¿Ya eres Coordinador?
-              <a href="#" class="text login-link">Iniciar Sesión</a>
+              <a href="#" class="text login-link"><i class="uil uil-signin"></i> Iniciar Sesión</a>
             </span>
           </div>
         </div>

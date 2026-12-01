@@ -188,19 +188,6 @@ button:hover {
     opacity: 0.9;
 }
 
-.mapa-panel ul {
-    list-style: none;
-    padding: 0;
-}
-
-.mapa-panel li {
-    padding: 8px 12px;
-    margin: 4px 0;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
 .radio-group {
     display: flex;
     gap: 20px;
@@ -220,101 +207,184 @@ button:hover {
     cursor: pointer;
 }
 
-/* ===== AJUSTES DEL PANEL DEL MAPA ===== */
-.mapa-panel {
-    width: 320px !important;
-    max-width: 320px !important;
-    background: var(--azul-50);
+/* ===== PANEL DE ASIGNACIÓN (debajo del mapa) ===== */
+/* ".mapa-wrapper .mapa-panel" tiene más prioridad que las reglas de mapa.css */
+.mapa-wrapper .mapa-panel {
+    flex: 1 1 100%;          /* ocupa toda la fila, debajo del mapa */
+    width: 100%;
+    padding: 20px 24px;
+    background: white;
+    border: 1px solid var(--azul-100);
     border-radius: 16px;
-    padding: 15px;
-    box-shadow: 0 4px 12px rgba(57, 88, 134, 0.1);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    box-shadow: 0 8px 24px var(--sombra-suave);
+    text-align: left;
 }
 
-.mapa-panel h3 {
-    font-size: 18px;
-    margin-bottom: 10px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.mapa-panel h4 {
-    font-size: 14px;
-    margin: 12px 0 8px 0;
+.asig-header {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--azul-100);
+}
+
+.asig-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--azul-500);
+}
+
+.asig-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: var(--azul-100);
+    color: var(--azul-500);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Lugar seleccionado en el mapa */
+.asig-lugar {
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border-left: 4px solid var(--azul-400);
+    background: var(--azul-50);
+    color: var(--azul-500);
+    font-size: 14px;
+}
+
+/* Teachers y Teacher Aides lado a lado */
+.asig-listas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.mapa-wrapper .mapa-panel h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--azul-500);
+}
+
+.mapa-wrapper .mapa-panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
     gap: 6px;
 }
 
-.mapa-panel ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    max-height: 250px;
-    overflow-y: auto;
-    border: 1px solid var(--azul-100);
-    border-radius: 8px;
-    background: white;
-}
-
-.mapa-panel li {
-    padding: 8px 12px;
-    margin: 0;
-    border-bottom: 1px solid var(--azul-100);
-    cursor: pointer;
-    transition: all 0.2s;
-    font-size: 13px;
+.asig-persona {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    word-break: break-word;
+    justify-content: space-between;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--azul-100);
+    background: var(--azul-50);
+    color: var(--azul-500);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
 }
 
-.mapa-panel li:last-child {
-    border-bottom: none;
+.asig-persona::after {
+    content: '+';
+    font-weight: 700;
+    color: var(--azul-400);
 }
 
-.mapa-panel li:hover {
-    background-color: var(--azul-50);
+.asig-persona:hover {
+    background: var(--azul-100);
+    border-color: var(--azul-300);
 }
 
-/* Scroll personalizado para las listas */
-.mapa-panel ul::-webkit-scrollbar {
+.asig-vacio {
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--azul-400);
+}
+
+.asig-ayuda {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--azul-400);
+}
+
+/* Scroll de las listas */
+.mapa-wrapper .mapa-panel ul::-webkit-scrollbar {
     width: 6px;
 }
 
-.mapa-panel ul::-webkit-scrollbar-track {
-    background: var(--azul-50);
-    border-radius: 10px;
-}
-
-.mapa-panel ul::-webkit-scrollbar-thumb {
+.mapa-wrapper .mapa-panel ul::-webkit-scrollbar-thumb {
     background: var(--azul-200);
     border-radius: 10px;
 }
 
-.mapa-panel ul::-webkit-scrollbar-thumb:hover {
+/* Pantallas angostas: una lista debajo de la otra */
+@media (max-width: 700px) {
+    .asig-listas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== GUARDIAS: selector + botón Agregar en una sola línea ===== */
+.guardia-agregar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.guardia-agregar select {
+    flex: 0 0 170px;
+    min-width: 0;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--azul-100);
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.guardia-agregar select:focus {
+    outline: none;
+    border-color: var(--azul-400);
+}
+
+.guardia-agregar button {
+    flex-shrink: 0;
+    height: 38px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--azul-500);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.guardia-agregar button:hover {
     background: var(--azul-400);
 }
 
-/* Info de disponibles */
-#info-disponibles-mapa {
-    background: var(--azul-50);
-    padding: 8px 12px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    font-size: 12px;
-    color: var(--azul-500);
-    text-align: center;
-}
-
-/* Responsive para móvil */
-@media (max-width: 900px) {
-    .mapa-panel {
-        width: 100% !important;
-        max-width: 100% !important;
-    }
+.guardia-agregar select:disabled,
+.guardia-agregar select:disabled + button {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

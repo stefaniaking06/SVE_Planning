@@ -149,7 +149,13 @@ body {
     margin-top: 35px;
 }
 
-.form .button input {
+.form .button input,
+.form .button button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
     border: none;
     color: var(--color-blanco);
     font-size: 17px;
@@ -163,7 +169,8 @@ body {
     padding: 12px 0;
 }
 
-.button input:hover {
+.button input:hover,
+.button button:hover {
     background-color: var(--azul-400);
 }
 
@@ -180,4 +187,50 @@ body {
 
 .form .login-signup a:hover {
     text-decoration: underline;
+}
+
+/* ===== ÍCONOS DEL LOGIN Y REGISTRO ===== */
+
+/* Círculo con ícono arriba del título */
+.form-icono {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--azul-500), var(--azul-400));
+    color: white;
+    font-size: 28px;
+}
+
+/* Botón Acceder / Registrar: el ícono va junto al texto, no flotando como en los campos */
+.form .input-field.button i {
+    position: static;
+    transform: none;
+    color: inherit;
+    font-size: 20px;
+}
+
+/* Íconos dentro de los enlaces (olvidaste, crear cuenta, iniciar sesión) */
+.form .checkbox-text a,
+.form .login-signup a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.form .checkbox-text a i,
+.form .login-signup a i {
+    font-size: 16px;
+}
+
+/* Espacio extra por el círculo del ícono */
+.container .forms {
+    height: 540px;
+}
+
+.container.active .forms {
+    height: 590px;
 }

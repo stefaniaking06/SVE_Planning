@@ -246,21 +246,30 @@
                     </div>
                 </div>
                 
-                <div class="mapa-panel" id="panel-mapa" style="width: 320px; flex-shrink: 0;">
-                    <h3><i class="fas fa-clipboard-list"></i> Asignación</h3>
-                    <p id="infoLugar">Selecciona un lugar</p>
-                    <h4><i class="fas fa-chalkboard-user"></i> Teachers</h4>
-                    <ul id="lista-teachers">
-                        <li style="color: var(--azul-400); text-align: center;">Cargando...</li>
-                    </ul>
-                    <h4><i class="fas fa-users"></i> Teacher Aides</h4>
-                    <ul id="lista-asistentes">
-                        <li style="color: var(--azul-400); text-align: center;">Cargando...</li>
-                    </ul>
-                    <hr>
-                    <div style="font-size: 12px; color: var(--azul-500); text-align: center;">
-                        <i class="fas fa-info-circle"></i> Haz clic en un salón, luego en el nombre
+                <div class="mapa-panel" id="panel-mapa">
+                    <div class="asig-header">
+                        <h3><i class="fas fa-clipboard-list"></i> Asignación</h3>
+                        <span id="info-disponibles-mapa" class="asig-chip"><i class="fas fa-users"></i> Disponibles: 0 / 0</span>
                     </div>
+
+                    <p id="infoLugar" class="asig-lugar">Selecciona un lugar</p>
+
+                    <div class="asig-listas">
+                        <div>
+                            <h4><i class="fas fa-chalkboard-user"></i> Teachers</h4>
+                            <ul id="lista-teachers">
+                                <li class="asig-vacio">Cargando...</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4><i class="fas fa-users"></i> Teacher Aides</h4>
+                            <ul id="lista-asistentes">
+                                <li class="asig-vacio">Cargando...</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="asig-ayuda"><i class="fas fa-info-circle"></i> Haz clic en un salón del mapa y luego en el nombre de la persona</p>
                 </div>
             </div>
             <div id="tooltip" class="tooltip"></div>
@@ -285,7 +294,7 @@
                             <th style="padding: 12px; text-align: left;">Zona</th>
                             <th style="padding: 12px; text-align: left;">Ubicación</th>
                             <th style="padding: 12px; text-align: left;">Teacher Aides Asignados (máx 2)</th>
-                            <th style="padding: 12px; text-align: center;">Agregar</th>
+                            <th style="padding: 12px; text-align: left; width: 1%;">Agregar</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -293,36 +302,44 @@
                             <td>Baños</td>
                             <td>Pisos 1 y 3</td>
                             <td id="guardia-banos" style="color:var(--azul-400);">No asignado</td>
-                            <td style="text-align:center;">
-                                <select id="select-banos" style="padding:6px 10px;border-radius:6px;"><option value="">Seleccionar...</option></select>
-                                <button onclick="asignarGuardia('banos')" style="margin-left:8px;padding:6px 12px;background:var(--azul-500);color:white;border:none;border-radius:6px;">+ Agregar</button>
+                            <td>
+                                <div class="guardia-agregar">
+                                    <select id="select-banos"><option value="">Seleccionar...</option></select>
+                                    <button onclick="asignarGuardia('banos')"><i class="fas fa-plus"></i> Agregar</button>
+                                </div>
                             </td>
                         </tr>
                         <tr>
                             <td>Escaleras</td>
                             <td>Acceso principal y secundario</td>
                             <td id="guardia-escaleras" style="color:var(--azul-400);">No asignado</td>
-                            <td style="text-align:center;">
-                                <select id="select-escaleras" style="padding:6px 10px;border-radius:6px;"><option value="">Seleccionar...</option></select>
-                                <button onclick="asignarGuardia('escaleras')" style="margin-left:8px;padding:6px 12px;background:var(--azul-500);color:white;border:none;border-radius:6px;">+ Agregar</button>
+                            <td>
+                                <div class="guardia-agregar">
+                                    <select id="select-escaleras"><option value="">Seleccionar...</option></select>
+                                    <button onclick="asignarGuardia('escaleras')"><i class="fas fa-plus"></i> Agregar</button>
+                                </div>
                             </td>
                         </tr>
                         <tr>
                             <td>Valla</td>
                             <td>Cercas de protección</td>
                             <td id="guardia-balla" style="color:var(--azul-400);">No asignado</td>
-                            <td style="text-align:center;">
-                                <select id="select-balla" style="padding:6px 10px;border-radius:6px;"><option value="">Seleccionar...</option></select>
-                                <button onclick="asignarGuardia('balla')" style="margin-left:8px;padding:6px 12px;background:var(--azul-500);color:white;border:none;border-radius:6px;">+ Agregar</button>
+                            <td>
+                                <div class="guardia-agregar">
+                                    <select id="select-balla"><option value="">Seleccionar...</option></select>
+                                    <button onclick="asignarGuardia('balla')"><i class="fas fa-plus"></i> Agregar</button>
+                                </div>
                             </td>
                         </tr>
                         <tr>
                             <td>Receso</td>
                             <td>Área de receso</td>
                             <td id="guardia-receso" style="color:var(--azul-400);">No asignado</td>
-                            <td style="text-align:center;">
-                                <select id="select-receso" style="padding:6px 10px;border-radius:6px;"><option value="">Seleccionar...</option></select>
-                                <button onclick="asignarGuardia('receso')" style="margin-left:8px;padding:6px 12px;background:var(--azul-500);color:white;border:none;border-radius:6px;">+ Agregar</button>
+                            <td>
+                                <div class="guardia-agregar">
+                                    <select id="select-receso"><option value="">Seleccionar...</option></select>
+                                    <button onclick="asignarGuardia('receso')"><i class="fas fa-plus"></i> Agregar</button>
+                                </div>
                             </td>
                         </tr>
                     </tbody>
