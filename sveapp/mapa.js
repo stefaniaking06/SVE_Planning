@@ -19,20 +19,11 @@ function sincronizarPersonasUsadas() {
     }
     
     window.personasUsadas = { teachers: teachersUsados, asistentes: asistentesUsados };
-    guardarPersonasUsadas();
 }
 
+// Las personas usadas se calculan a partir de la ocupación guardada en la base de datos
 function cargarPersonasUsadas() {
-    const guardado = localStorage.getItem('personas_usadas');
-    if (guardado) {
-        window.personasUsadas = JSON.parse(guardado);
-    } else {
-        window.personasUsadas = { teachers: [], asistentes: [] };
-    }
-}
-
-function guardarPersonasUsadas() {
-    localStorage.setItem('personas_usadas', JSON.stringify(window.personasUsadas));
+    window.personasUsadas = { teachers: [], asistentes: [] };
 }
 
 function estaUsada(nombre, tipo) {
@@ -53,7 +44,6 @@ function marcarPersonaUsada(nombre, tipo) {
             window.personasUsadas.asistentes.push(nombre);
         }
     }
-    guardarPersonasUsadas();
 }
 
 function refrescarMapaConDisponibles(intentos = 0) {
@@ -90,7 +80,7 @@ function refrescarMapaConDisponibles(intentos = 0) {
     
     if (listTeachers) {
         if (teachersDisponibles.length === 0) {
-            listTeachers.innerHTML = '<li style="color: #999; text-align: center;">❌ No hay teachers disponibles</li>';
+            listTeachers.innerHTML = '<li style="color: #999; text-align: center;">No hay teachers disponibles</li>';
         } else {
             listTeachers.innerHTML = '';
             teachersDisponibles.forEach(teacher => {
@@ -136,16 +126,13 @@ function refrescarMapaConDisponibles(intentos = 0) {
 }
 
 function cargarAsignacionesGuardadas() {
-    const guardado = localStorage.getItem('ocupacion_mapa');
-    if (guardado) {
-        window.ocupacion = JSON.parse(guardado);
-        sincronizarPersonasUsadas();
-        actualizarIndicadoresMapa();
-    }
+    window.ocupacion = window.bd.obtenerOcupacion();
+    sincronizarPersonasUsadas();
+    actualizarIndicadoresMapa();
 }
 
 function guardarAsignaciones() {
-    localStorage.setItem('ocupacion_mapa', JSON.stringify(window.ocupacion));
+    window.bd.guardarOcupacion(window.ocupacion);
     sincronizarPersonasUsadas();
 }
 
@@ -275,10 +262,10 @@ function configurarTooltips() {
             const data = window.ocupacion[e.target.id];
             let text = `<b>${e.target.id}</b><br>`;
             if (!data || (!data.teacher && (!data.asistentes || data.asistentes.length === 0))) {
-                text += '📌 Libre';
+                text += 'Libre';
             } else {
                 if (data.teacher) text += `Teacher: ${data.teacher}<br>`;
-                if (data.asistentes && data.asistentes.length > 0) text += `👥 Aides: ${data.asistentes.join(', ')}`;
+                if (data.asistentes && data.asistentes.length > 0) text += `Aides: ${data.asistentes.join(', ')}`;
             }
             tooltip.innerHTML = text;
             tooltip.style.display = 'block';

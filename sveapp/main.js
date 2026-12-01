@@ -55,6 +55,21 @@ ipcMain.on('abrir-mapa', () => {
 });
 
 app.whenReady().then(() => {
+  // ===== BASE DE DATOS =====
+  // La interfaz pide datos con ipcRenderer.sendSync('bd', accion, datos) (ver bd-cliente.js)
+  const { acciones, rutaBD } = require('./db');
+  console.log('Base de datos:', rutaBD);
+
+  ipcMain.on('bd', (event, accion, datos) => {
+    try {
+      if (!acciones[accion]) throw new Error(`Acción desconocida: ${accion}`);
+      event.returnValue = { ok: true, datos: acciones[accion](datos || {}) };
+    } catch (error) {
+      console.error(`Error en BD (${accion}):`, error.message);
+      event.returnValue = { ok: false, error: error.message };
+    }
+  });
+
   crearVentanaLogin();
 });
 

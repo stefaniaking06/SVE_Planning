@@ -8,12 +8,9 @@ const ZONAS_GUARDIA = {
 
 function cargarGuardiasGuardadas() {
     const hoy = new Date().toISOString().split('T')[0];
-    const guardado = localStorage.getItem(`guardias_${hoy}`);
-    if (guardado) {
-        const asignaciones = JSON.parse(guardado);
-        for (const [zona, asignados] of Object.entries(asignaciones)) {
-            if (ZONAS_GUARDIA[zona]) ZONAS_GUARDIA[zona].asignados = asignados;
-        }
+    const asignaciones = window.bd.guardiasDelDia(hoy);
+    for (const [zona, asignados] of Object.entries(asignaciones)) {
+        if (ZONAS_GUARDIA[zona]) ZONAS_GUARDIA[zona].asignados = asignados;
     }
     actualizarInterfazGuardias();
 }
@@ -24,8 +21,8 @@ function guardarGuardias() {
     for (const [zona, data] of Object.entries(ZONAS_GUARDIA)) {
         if (data.asignados.length > 0) asignaciones[zona] = data.asignados;
     }
-    localStorage.setItem(`guardias_${hoy}`, JSON.stringify(asignaciones));
-    alert('Guardias guardadas');
+    window.bd.guardarGuardias(hoy, asignaciones);
+    alert('Guardias guardadas en la base de datos');
     actualizarResumenGuardias();
 }
 
@@ -83,7 +80,7 @@ function asignarGuardia(zonaId) {
     
     // Verificar límite máximo
     if (zona.asignados.length >= zona.max) {
-        alert(`⚠️ ${zona.nombre} ya tiene ${zona.max} Teacher Aides asignados. Máximo alcanzado.`);
+        alert(`${zona.nombre} ya tiene ${zona.max} Teacher Aides asignados. Máximo alcanzado.`);
         select.value = '';
         return;
     }
@@ -189,4 +186,4 @@ window.asignarGuardia = asignarGuardia;
 window.quitarGuardia = quitarGuardia;
 window.refrescarGuardias = refrescarGuardias;
 
-console.log('✅ guardias.js cargado');
+console.log('guardias.js cargado');
