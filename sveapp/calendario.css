@@ -1,18 +1,124 @@
-/* ===== CALENDARIO DEL INICIO ===== */
-.cal-contenedor {
+/* ===== INICIO: BIENVENIDA, RESUMEN Y CALENDARIO ===== */
+/* Usa los colores de paleta.css */
+
+/* ----- Bienvenida + reloj ----- */
+.inicio-hero {
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
     flex-wrap: wrap;
-    margin-top: 30px;
+    padding: 26px 30px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--azul-500), var(--azul-400));
+    color: white;
+    text-align: left;
+}
+
+.inicio-hero > div:first-child {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.inicio-saludo {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.inicio-titulo {
+    margin: 4px 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.inicio-texto {
+    max-width: 420px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.inicio-reloj {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 14px 22px;
+    flex: 0 0 auto;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.inicio-reloj span {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.inicio-reloj small {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* ----- Resumen del día (4 tarjetas) ----- */
+.inicio-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--azul-50);
+    border: 1px solid var(--azul-100);
+    text-align: left;
+}
+
+.stat i {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--azul-100);
+    color: var(--azul-500);
+    font-size: 18px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--azul-500);
+}
+
+.stat span {
+    font-size: 12px;
+    color: var(--azul-400);
+    white-space: nowrap;
+}
+
+/* ----- Calendario + panel lado a lado ----- */
+.cal-contenedor {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 20px;
+    align-items: stretch;
+    margin-top: 20px;
 }
 
 .cal-tarjeta {
-    width: 330px;
     background: white;
     border-radius: 16px;
-    box-shadow: 0 8px 24px var(--sombra-media);
+    border: 1px solid var(--azul-100);
+    box-shadow: 0 8px 24px var(--sombra-suave);
     overflow: hidden;
 }
 
@@ -158,10 +264,12 @@
 .cal-punto.guardia {
     background: var(--azul-200);
 }
+
 /* ----- Panel del día seleccionado ----- */
 .cal-panel {
+    display: flex;
+    flex-direction: column;
     padding: 20px;
-    width: 380px;
 }
 
 .cal-panel-header {
@@ -175,20 +283,18 @@
 }
 
 .cal-panel-header h3 {
-    font-size: 16px;
+    font-size: 17px;
     color: var(--azul-500);
 }
 
-.cal-reloj {
+.cal-panel-header i {
     font-size: 18px;
-    font-weight: 700;
     color: var(--azul-400);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
 }
 
 #cal-eventos {
-    max-height: 300px;
+    flex: 1;
+    max-height: 340px;
     overflow-y: auto;
 }
 
@@ -204,7 +310,7 @@
 }
 
 .cal-evento-hora {
-    min-width: 70px;
+    min-width: 90px;
     font-weight: 600;
     color: var(--azul-400);
 }
@@ -215,7 +321,28 @@
 
 .cal-vacio {
     text-align: center;
-    padding: 20px 0;
+    padding: 40px 0;
     font-size: 13px;
     color: var(--azul-400);
+}
+
+/* ----- Pantallas más angostas ----- */
+@media (max-width: 1000px) {
+    .inicio-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cal-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .inicio-reloj {
+        align-items: flex-start;
+    }
+
+    .cal-tarjeta:first-child {
+        max-width: 380px;
+        width: 100%;
+        margin: 0 auto;
+    }
 }
