@@ -81,3 +81,75 @@ function cambiarMes(cantidad) {
     if (mesVisible > 11) { mesVisible = 0; anioVisible++; }
     renderizarCalendario();
 }
+
+// ----- Panel de eventos del día -----
+function mostrarEventos(texto) {
+    const fecha = textoAFecha(texto);
+    let titulo = fecha.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    titulo = titulo.charAt(0).toUpperCase() + titulo.slice(1);
+    document.getElementById('cal-dia-seleccionado').innerText = titulo;
+
+    const asistencias = window.bd.asistenciasDelDia(texto).filter(a => a.estado);
+    const guardias = window.bd.guardiasDelDia(texto);
+    const lista = document.getElementById('cal-eventos');
+
+    let html = '';
+    asistencias
+        .sort((a, b) => a.nombre.localeCompare(b.nombre))
+        .forEach(a => {
+            const presente = a.estado === 'presente';
+            html += `<div class="cal-evento">
+                <span class="cal-punto ${presente ? '' : 'ausente'}"></span>
+                <span class="cal-evento-hora">${presente ? escaparHtml(a.hora || '--:--') : 'Ausente'}</span>
+                <span class="cal-evento-texto">${escaparHtml(a.nombre)}${!presente && a.justificacion ? ` <small>(${escaparHtml(a.justificacion)})</small>` : ''}</span>
+            </div>`;
+        });
+
+    for (const [zona, nombres] of Object.entries(guardias)) {
+        html += `<div class="cal-evento">
+            <span class="cal-punto guardia"></span>
+            <span class="cal-evento-hora">Guardia</span>
+            <span class="cal-evento-texto">${escaparHtml(NOMBRES_ZONAS[zona] || zona)}: ${nombres.map(escaparHtml).join(', ')}</span>
+        </div>`;
+    }
+
+    lista.innerHTML = html || '<p class="cal-vacio">Sin registros este día</p>';
+}
+
+// ----- Reloj -----
+function actualizarReloj() {
+    const ahora = new Date();
+    document.getElementById('reloj').innerText = ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+// ----- Números del Inicio -----
+function actualizarDashboard() {
+    const todos = [...TODOS_TEACHERS, ...TODOS_ASISTENTES];
+    const presentes = todos.filter(p => window.asistenciaCheckin?.estaDisponible(p)).length;
+    document.getElementById('total-personas-dash').innerText = presentes;
+    document.getElementById('total-pendientes-dash').innerText = todos.length - presentes;
+    document.getElementById('fecha-dash').innerText = new Date().toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit' });
+}
+
+// Para que otras pantallas puedan refrescar el calendario
+window.refrescarCalendario = () => {
+    renderizarCalendario();
+    mostrarEventos(fechaSeleccionada);
+    actualizarDashboard();
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('cal-anterior').addEventListener('click', () => cambiarMes(-1));
+    document.getElementById('cal-siguiente').addEventListener('click', () => cambiarMes(1));
+    document.getElementById('cal-hoy').addEventListener('click', () => seleccionarDia(fechaATexto(new Date())));
+
+    // Al volver al Inicio desde el menú, refrescar con los datos nuevos
+    document.querySelector('.menu a[data-section="dashboard"]')?.addEventListener('click', window.refrescarCalendario);
+
+    seleccionarDia(fechaSeleccionada);
+    actualizarDashboard();
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+});
+
+console.log('calendario.js cargado');
