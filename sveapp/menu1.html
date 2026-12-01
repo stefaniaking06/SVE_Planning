@@ -82,12 +82,11 @@
 
     <main class="content">
         <!-- Dashboard -->
-        <section id="dashboard" class="section active">
+                <section id="dashboard" class="section active">
             <h2 class="section-title"><i class="fas fa-home"></i> Inicio</h2>
             
-            <div style="text-align: center; padding: 40px 20px;">
-                <i class="fas fa-check-circle" style="font-size: 80px; color: var(--azul-400);"></i>
-                <h2 style="color: var(--azul-500); margin: 20px 0;">¡Bienvenido al Sistema!</h2>
+            <div style="text-align: center; padding: 20px 20px 0;">
+                <h2 style="color: var(--azul-500); margin-bottom: 10px;">¡Bienvenido al Sistema!</h2>
                 <p style="color: var(--azul-500); max-width: 500px; margin: 0 auto;">
                     Utiliza el menú lateral para gestionar asistencias, asignar salones y organizar guardias.
                 </p>
@@ -108,32 +107,32 @@
                 </div>
             </div>
 
-            <!-- Calendario-->
-                <div class="cal-contenedor">
-                    <div class="cal-tarjeta">
-                        <div class="cal-header">
-                            <button id="cal-anterior"><i class="fas fa-chevron-left"></i></button>
-                            <h3 id="cal-titulo">Mes Año</h3>
-                            <button id="cal-siguiente"><i class="fas fa-chevron-right"></i></button>
-                        </div>
-                        <div class="cal-semana">
-                            <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
-                        </div>
-                        <div class="cal-dias" id="cal-dias"></div>
-                        <div class="cal-footer">
-                            <button id="cal-hoy"><i class="fas fa-calendar-day"></i> Hoy</button>
-                            <span><span class="cal-punto"></span> Con registros</span>
-                        </div>
+            <!-- Calendario + panel del día -->
+            <div class="cal-contenedor">
+                <div class="cal-tarjeta">
+                    <div class="cal-header">
+                        <button id="cal-anterior" title="Mes anterior"><i class="fas fa-chevron-left"></i></button>
+                        <h3 id="cal-titulo">Mes Año</h3>
+                        <button id="cal-siguiente" title="Mes siguiente"><i class="fas fa-chevron-right"></i></button>
                     </div>
-
-                    <div class="cal-tarjeta cal-panel">
-                        <div class="cal-panel-header">
-                            <h3 id="cal-dia-seleccionado">-</h3>
-                            <span id="reloj" class="cal-reloj">00:00:00</span>
-                        </div>
-                        <div id="cal-eventos"></div>
+                    <div class="cal-semana">
+                        <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+                    </div>
+                    <div class="cal-dias" id="cal-dias"></div>
+                    <div class="cal-footer">
+                        <button id="cal-hoy"><i class="fas fa-calendar-day"></i> Hoy</button>
+                        <span><span class="cal-punto"></span> Con registros</span>
                     </div>
                 </div>
+
+                <div class="cal-tarjeta cal-panel">
+                    <div class="cal-panel-header">
+                        <h3 id="cal-dia-seleccionado">-</h3>
+                        <span id="reloj" class="cal-reloj">00:00:00</span>
+                    </div>
+                    <div id="cal-eventos"></div>
+                </div>
+            </div>
         </section>
 
         <script>
