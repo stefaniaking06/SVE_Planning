@@ -10,3 +10,19 @@ const NOMBRES_ZONAS = { banos: 'Baños', escaleras: 'Escaleras', balla: 'Valla',
 let mesVisible = new Date().getMonth();
 let anioVisible = new Date().getFullYear();
 let fechaSeleccionada = fechaATexto(new Date());
+
+// Convierte un Date a "AAAA-MM-DD" usando la hora local (no UTC)
+function fechaATexto(d) {
+    const mes = String(d.getMonth() + 1).padStart(2, '0');
+    const dia = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${mes}-${dia}`;
+}
+
+function textoAFecha(texto) {
+    const [a, m, d] = texto.split('-').map(Number);
+    return new Date(a, m - 1, d);
+}
+
+function escaparHtml(texto) {
+    return String(texto ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
