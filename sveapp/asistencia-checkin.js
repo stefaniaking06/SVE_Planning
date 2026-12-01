@@ -62,14 +62,14 @@ function mostrarModalAusencia(nombre, tipo) {
     if (!modal) {
         modal = document.createElement('div');
         modal.id = 'modal-ausencia';
-        modal.style.cssText = `position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;justify-content:center;align-items:center;z-index:10001;`;
+        modal.style.cssText = `position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(57, 88, 134, 0.5);display:flex;justify-content:center;align-items:center;z-index:10001;`;
         modal.innerHTML = `<div style="background:white;border-radius:16px;padding:25px;width:400px;max-width:90%;">
             <h3>Reportar Ausencia</h3>
             <p id="modal-nombre" style="margin:10px 0;"></p>
             <textarea id="modal-justificacion" placeholder="Escribe la justificacion..." style="width:100%;height:100px;padding:10px;border-radius:8px;margin-bottom:20px;"></textarea>
             <div style="display:flex;gap:10px;justify-content:flex-end;">
-                <button id="modal-cancelar" style="padding:8px 20px;background:#6c757d;color:white;border:none;border-radius:6px;">Cancelar</button>
-                <button id="modal-confirmar" style="padding:8px 20px;background:#dc3545;color:white;border:none;border-radius:6px;">Reportar</button>
+                <button id="modal-cancelar" style="padding:8px 20px;background:var(--azul-100);color:var(--azul-500);border:none;border-radius:6px;">Cancelar</button>
+                <button id="modal-confirmar" style="padding:8px 20px;background:var(--color-peligro);color:white;border:none;border-radius:6px;">Reportar</button>
             </div>
         </div>`;
         document.body.appendChild(modal);

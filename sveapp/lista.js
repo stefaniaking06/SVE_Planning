@@ -50,7 +50,7 @@ function renderizarTablaAsistencia() {
                     <label style="cursor:pointer"><input type="radio" name="asistencia-${i}" value="ausente" ${a.asistencia === false ? 'checked' : ''} onchange="actualizarAsistencia(${i}, false)"> Ausente</label>
                 </div>
             </td>
-            <td style="padding:12px"><input type="text" placeholder="Observacion" value="${escapeHtml(a.observaciones || '')}" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd" onchange="actualizarObservacion(${i}, this.value)"></td>
+            <td style="padding:12px"><input type="text" placeholder="Observacion" value="${escapeHtml(a.observaciones || '')}" style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--azul-100)" onchange="actualizarObservacion(${i}, this.value)"></td>
         </tr>`;
     });
     tbody.innerHTML = html;

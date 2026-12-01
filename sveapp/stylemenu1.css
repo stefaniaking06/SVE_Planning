@@ -8,14 +8,20 @@
 }
 
 body {
-    background-color: #f5f7fb;
+    background-color: var(--azul-50);
+    color: var(--color-texto);
+    accent-color: var(--azul-500); /* radios, checkboxes y fechas */
+}
+
+input, select, textarea, button {
+    color: inherit;
 }
 
 header {
-    background: linear-gradient(135deg, #1e5799 0%, #2b6cb0 51%, #1a4d7a 100%);
+    background: linear-gradient(135deg, var(--azul-500) 0%, var(--azul-400) 100%);
     color: white;
     padding: 20px 0;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 20px rgba(57, 88, 134, 0.15);
     border-radius: 0 0 20px 20px;
     margin-bottom: 30px;
 }
@@ -37,7 +43,7 @@ header {
 
 .logoo {
     border-radius: 50%;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 10px rgba(57, 88, 134, 0.2);
     width: 60px;
     height: 60px;
     object-fit: cover;
@@ -73,15 +79,15 @@ header {
 .menu {
     background: white;
     border-radius: 20px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 5px 20px rgba(57, 88, 134, 0.05);
     padding: 25px 0;
     height: fit-content;
 }
 
 .menu h2 {
     padding: 0 25px 20px;
-    color: #1e5799;
-    border-bottom: 2px solid #f0f4f8;
+    color: var(--azul-500);
+    border-bottom: 2px solid var(--azul-50);
     margin-bottom: 15px;
     font-size: 1.2rem;
 }
@@ -99,22 +105,22 @@ header {
     align-items: center;
     padding: 14px 25px;
     text-decoration: none;
-    color: #555;
+    color: var(--azul-500);
     transition: all 0.3s ease;
     border-left: 4px solid transparent;
     gap: 12px;
 }
 
 .menu a:hover {
-    background-color: #f0f7ff;
-    color: #1e5799;
-    border-left-color: #1e5799;
+    background-color: var(--azul-50);
+    color: var(--azul-500);
+    border-left-color: var(--azul-500);
 }
 
 .menu a.active {
-    background: linear-gradient(90deg, #e8f0fe 0%, white 100%);
-    color: #1e5799;
-    border-left-color: #1e5799;
+    background: linear-gradient(90deg, var(--azul-50) 0%, white 100%);
+    color: var(--azul-500);
+    border-left-color: var(--azul-500);
     font-weight: 600;
 }
 
@@ -126,7 +132,7 @@ header {
 .content {
     background: white;
     border-radius: 20px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 5px 20px rgba(57, 88, 134, 0.05);
     padding: 30px;
     min-height: 600px;
 }
@@ -146,10 +152,10 @@ header {
 }
 
 .section-title {
-    color: #1e5799;
+    color: var(--azul-500);
     margin-bottom: 25px;
     padding-bottom: 15px;
-    border-bottom: 3px solid #f0f7ff;
+    border-bottom: 3px solid var(--azul-50);
     display: flex;
     align-items: center;
     gap: 12px;
@@ -164,11 +170,11 @@ table {
 th, td {
     padding: 12px;
     text-align: left;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--azul-100);
 }
 
 th {
-    background: #f8f9fa;
+    background: var(--azul-50);
     font-weight: 600;
 }
 
@@ -218,10 +224,10 @@ button:hover {
 .mapa-panel {
     width: 320px !important;
     max-width: 320px !important;
-    background: #f8f9fa;
+    background: var(--azul-50);
     border-radius: 16px;
     padding: 15px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(57, 88, 134, 0.1);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -249,7 +255,7 @@ button:hover {
     margin: 0;
     max-height: 250px;
     overflow-y: auto;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--azul-100);
     border-radius: 8px;
     background: white;
 }
@@ -257,7 +263,7 @@ button:hover {
 .mapa-panel li {
     padding: 8px 12px;
     margin: 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--azul-100);
     cursor: pointer;
     transition: all 0.2s;
     font-size: 13px;
@@ -272,7 +278,7 @@ button:hover {
 }
 
 .mapa-panel li:hover {
-    background-color: #e8f4fd;
+    background-color: var(--azul-50);
 }
 
 /* Scroll personalizado para las listas */
@@ -281,27 +287,27 @@ button:hover {
 }
 
 .mapa-panel ul::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: var(--azul-50);
     border-radius: 10px;
 }
 
 .mapa-panel ul::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
+    background: var(--azul-200);
     border-radius: 10px;
 }
 
 .mapa-panel ul::-webkit-scrollbar-thumb:hover {
-    background: #a1a1a1;
+    background: var(--azul-400);
 }
 
 /* Info de disponibles */
 #info-disponibles-mapa {
-    background: #e8f4fd;
+    background: var(--azul-50);
     padding: 8px 12px;
     border-radius: 10px;
     margin-bottom: 12px;
     font-size: 12px;
-    color: #1e5799;
+    color: var(--azul-500);
     text-align: center;
 }
 

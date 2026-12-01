@@ -80,14 +80,14 @@ function refrescarMapaConDisponibles(intentos = 0) {
     
     if (listTeachers) {
         if (teachersDisponibles.length === 0) {
-            listTeachers.innerHTML = '<li style="color: #999; text-align: center;">No hay teachers disponibles</li>';
+            listTeachers.innerHTML = '<li style="color: var(--azul-400); text-align: center;">No hay teachers disponibles</li>';
         } else {
             listTeachers.innerHTML = '';
             teachersDisponibles.forEach(teacher => {
                 const li = document.createElement('li');
                 li.textContent = teacher;
                 li.onclick = () => window.asignar(teacher, 'teacher');
-                li.style.cssText = 'padding:8px 12px;margin:4px 0;border-radius:6px;cursor:pointer;background:#e8f4fd;border:1px solid #b8d4f0';
+                li.style.cssText = 'padding:8px 12px;margin:4px 0;border-radius:6px;cursor:pointer;background:var(--azul-50);border:1px solid var(--azul-200)';
                 listTeachers.appendChild(li);
             });
         }
@@ -95,14 +95,14 @@ function refrescarMapaConDisponibles(intentos = 0) {
     
     if (listAsistentes) {
         if (asistentesDisponibles.length === 0) {
-            listAsistentes.innerHTML = '<li style="color: #999; text-align: center;"> No hay teacher aides disponibles</li>';
+            listAsistentes.innerHTML = '<li style="color: var(--azul-400); text-align: center;"> No hay teacher aides disponibles</li>';
         } else {
             listAsistentes.innerHTML = '';
             asistentesDisponibles.forEach(asistente => {
                 const li = document.createElement('li');
                 li.textContent = asistente;
                 li.onclick = () => window.asignar(asistente, 'asistente');
-                li.style.cssText = 'padding:8px 12px;margin:4px 0;border-radius:6px;cursor:pointer;background:#e8f4fd;border:1px solid #b8d4f0';
+                li.style.cssText = 'padding:8px 12px;margin:4px 0;border-radius:6px;cursor:pointer;background:var(--azul-50);border:1px solid var(--azul-200)';
                 listAsistentes.appendChild(li);
             });
         }
@@ -117,7 +117,7 @@ function refrescarMapaConDisponibles(intentos = 0) {
         if (!infoDiv) {
             infoDiv = document.createElement('div');
             infoDiv.id = 'info-disponibles-mapa';
-            infoDiv.style.cssText = 'background:#e8f4fd;padding:10px;border-radius:8px;margin-bottom:15px;font-size:12px;color:#1e5799;text-align:center';
+            infoDiv.style.cssText = 'background:var(--azul-50);padding:10px;border-radius:8px;margin-bottom:15px;font-size:12px;color:var(--azul-500);text-align:center';
             const firstH3 = panel.querySelector('h3');
             if (firstH3) panel.insertBefore(infoDiv, firstH3.nextSibling);
         }
@@ -141,16 +141,16 @@ function actualizarIndicadoresMapa() {
         const el = document.getElementById(lugar);
         if (el) {
             if (data.teacher && data.asistentes.length > 0) {
-                el.style.backgroundColor = '#28a745';
-                el.style.boxShadow = '0 0 8px #28a745';
+                el.style.backgroundColor = 'var(--azul-500)';
+                el.style.boxShadow = '0 0 8px var(--azul-500)';
             } else if (data.teacher) {
-                el.style.backgroundColor = '#ffc107';
-                el.style.boxShadow = '0 0 8px #ffc107';
+                el.style.backgroundColor = 'var(--azul-400)';
+                el.style.boxShadow = '0 0 8px var(--azul-400)';
             } else if (data.asistentes.length > 0) {
-                el.style.backgroundColor = '#17a2b8';
-                el.style.boxShadow = '0 0 8px #17a2b8';
+                el.style.backgroundColor = 'var(--azul-300)';
+                el.style.boxShadow = '0 0 8px var(--azul-300)';
             } else {
-                el.style.backgroundColor = '#ffc107';
+                el.style.backgroundColor = 'var(--azul-200)';
                 el.style.boxShadow = 'none';
             }
         }

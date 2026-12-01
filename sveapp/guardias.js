@@ -106,14 +106,14 @@ function actualizarInterfazGuardias() {
         if (el) {
             if (data.asignados.length === 0) {
                 el.innerHTML = 'No asignado';
-                el.style.color = '#999';
+                el.style.color = 'var(--azul-400)';
             } else {
                 el.innerHTML = data.asignados.map(a => 
-                    `<span style="display:inline-block;background:#e8f4fd;padding:4px 8px;margin:2px;border-radius:12px;font-size:12px;">
-                        ${a} <button onclick="quitarGuardia('${zona}', '${a}')" style="background:#dc3545;color:white;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;margin-left:6px;">✕</button>
+                    `<span style="display:inline-block;background:var(--azul-50);padding:4px 8px;margin:2px;border-radius:12px;font-size:12px;">
+                        ${a} <button onclick="quitarGuardia('${zona}', '${a}')" style="background:var(--color-peligro);color:white;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;margin-left:6px;">✕</button>
                     </span>`
                 ).join('');
-                el.style.color = '#333';
+                el.style.color = 'var(--azul-500)';
             }
         }
         const select = document.getElementById(data.selectId);

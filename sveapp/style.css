@@ -12,7 +12,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f5eedd;
+    background-color: var(--azul-100);
+    color: var(--color-texto);
+    accent-color: var(--azul-500);
 }
 
 .container {
@@ -21,7 +23,7 @@ body {
     width: 100%;
     background: #fff;
     border-radius: 10px;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 10px rgba(57, 88, 134, 0.1);
     overflow: hidden;
     margin: 0 20px;
 }
@@ -74,7 +76,7 @@ body {
     bottom: 0;
     height: 3px;
     width: 30px;
-    background-color: #7ea3ff;
+    background-color: var(--azul-300);
     border-radius: 25px;
 }
 
@@ -92,27 +94,27 @@ body {
     border: none;
     outline: none;
     font-size: 16px;
-    border-bottom: 2px solid #ccc;
+    border-bottom: 2px solid var(--azul-100);
     border-top: 2px solid transparent;
     transition: all 0.2s ease;
     background: transparent;
 }
 
 .input-field input:is(:focus, :valid) {
-    border-bottom-color: #4070f4;
+    border-bottom-color: var(--azul-500);
 }
 
 .input-field i {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    color: #999;
+    color: var(--azul-400);
     font-size: 20px;
     transition: all 0.2s ease;
 }
 
 .input-field input:is(:focus, :valid)~i {
-    color: #4070f4;
+    color: var(--azul-500);
 }
 
 /* Ícono de la izquierda (usuario, candado) */
@@ -134,7 +136,7 @@ body {
 }
 
 .form .checkbox-text a {
-    color: #4070f4;
+    color: var(--azul-500);
     text-decoration: none;
     font-size: 14px;
 }
@@ -149,12 +151,12 @@ body {
 
 .form .button input {
     border: none;
-    color: #000;
+    color: var(--color-blanco);
     font-size: 17px;
     font-weight: 600;
     letter-spacing: 1px;
     border-radius: 6px;
-    background-color: #4f89a8;
+    background-color: var(--azul-500);
     cursor: pointer;
     transition: all 0.3s ease;
     width: 100%;
@@ -162,7 +164,7 @@ body {
 }
 
 .button input:hover {
-    background-color: #3f84c1;
+    background-color: var(--azul-400);
 }
 
 .form .login-signup {
@@ -172,7 +174,7 @@ body {
 }
 
 .form .login-signup a {
-    color: #4070f4;
+    color: var(--azul-500);
     text-decoration: none;
 }
 

@@ -1,0 +1,33 @@
+/* =====================================================
+   PALETA DE COLORES GENERAL - SVE
+   Cargar este archivo ANTES que los demás CSS.
+   Para cambiar un color en toda la app, cámbialo solo aquí.
+   ===================================================== */
+
+:root {
+    /* --- Paleta base (del más claro al más oscuro) --- */
+    --azul-50:  #F0F3FA;  /* Fondos de página, tarjetas, filas */
+    --azul-100: #D5DEEF;  /* Bordes, separadores, botones secundarios */
+    --azul-200: #B1C9EF;  /* Bordes de listas, salón libre en el mapa */
+    --azul-300: #8AAEE0;  /* Acentos suaves, salón con solo Teacher Aides */
+    --azul-400: #638ECB;  /* Hover, íconos, salón con solo Teacher */
+    --azul-500: #395886;  /* Color principal: encabezado, botones, títulos, texto */
+
+    /* --- Usos (alias para que el código sea fácil de leer) --- */
+    --color-principal: var(--azul-500);
+    --color-principal-hover: var(--azul-400);
+    --color-fondo: var(--azul-50);
+    --color-borde: var(--azul-100);
+    --color-texto: var(--azul-500);
+    --color-texto-suave: var(--azul-400);
+    --color-blanco: #FFFFFF;
+
+    /* Rojo solo para acciones peligrosas (quitar, reportar ausencia) */
+    --color-peligro: #C0392B;
+
+    /* Sombras */
+    --sombra-suave: rgba(57, 88, 134, 0.08);
+    --sombra-media: rgba(57, 88, 134, 0.15);
+    --sombra-fuerte: rgba(57, 88, 134, 0.25);
+    --fondo-modal: rgba(57, 88, 134, 0.5);
+}
