@@ -116,19 +116,34 @@ function mostrarEventos(texto) {
     lista.innerHTML = html || '<p class="cal-vacio">Sin registros este día</p>';
 }
 
-// ----- Reloj -----
+// ----- Reloj, fecha y saludo -----
 function actualizarReloj() {
     const ahora = new Date();
     document.getElementById('reloj').innerText = ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+    let fecha = ahora.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+    document.getElementById('inicio-fecha').innerText = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+
+    const hora = ahora.getHours();
+    const saludo = hora < 12 ? 'Buenos días' : (hora < 19 ? 'Buenas tardes' : 'Buenas noches');
+    let usuario = '';
+    try { usuario = localStorage.getItem('usuarioActual') || ''; } catch (e) { }
+    document.getElementById('inicio-saludo').innerText = usuario ? `${saludo}, ${usuario}` : saludo;
 }
 
-// ----- Números del Inicio -----
+// ----- Números del Inicio (siempre del día de hoy) -----
 function actualizarDashboard() {
+    const hoy = fechaATexto(new Date());
     const todos = [...TODOS_TEACHERS, ...TODOS_ASISTENTES];
-    const presentes = todos.filter(p => window.asistenciaCheckin?.estaDisponible(p)).length;
+    const registros = window.bd.asistenciasDelDia(hoy);
+    const presentes = registros.filter(r => r.estado === 'presente').length;
+    const ausentes = registros.filter(r => r.estado === 'ausente').length;
+    const guardias = Object.values(window.bd.guardiasDelDia(hoy)).reduce((total, nombres) => total + nombres.length, 0);
+
     document.getElementById('total-personas-dash').innerText = presentes;
-    document.getElementById('total-pendientes-dash').innerText = todos.length - presentes;
-    document.getElementById('fecha-dash').innerText = new Date().toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit' });
+    document.getElementById('total-ausentes-dash').innerText = ausentes;
+    document.getElementById('total-pendientes-dash').innerText = Math.max(todos.length - presentes - ausentes, 0);
+    document.getElementById('total-guardias-dash').innerText = guardias;
 }
 
 // Para que otras pantallas puedan refrescar el calendario
