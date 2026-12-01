@@ -158,4 +158,64 @@
 .cal-punto.guardia {
     background: var(--azul-200);
 }
+/* ----- Panel del día seleccionado ----- */
+.cal-panel {
+    padding: 20px;
+    width: 380px;
+}
 
+.cal-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--azul-100);
+}
+
+.cal-panel-header h3 {
+    font-size: 16px;
+    color: var(--azul-500);
+}
+
+.cal-reloj {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--azul-400);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+#cal-eventos {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.cal-evento {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--azul-50);
+    font-size: 13px;
+}
+
+.cal-evento-hora {
+    min-width: 70px;
+    font-weight: 600;
+    color: var(--azul-400);
+}
+
+.cal-evento-texto small {
+    color: var(--azul-400);
+}
+
+.cal-vacio {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 13px;
+    color: var(--azul-400);
+}
