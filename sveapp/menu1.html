@@ -284,7 +284,10 @@
                 <div><strong>Teacher Aides disponibles:</strong> <span id="total-asistentes-disponibles">0</span></div>
                 <div><strong>Asignados hoy:</strong> <span id="total-guardias-asignados">0</span></div>
                 <div><strong>Cupos restantes:</strong> <span id="total-guardias-pendientes">0</span></div>
-                <div><button id="btn-exportar-guardias" style="padding: 5px 12px; background: var(--azul-100); color: var(--azul-500); border: none; border-radius: 6px; cursor: pointer;"><i class="fas fa-file-excel"></i> Exportar</button></div>
+                <div class="botones-exportar">
+                    <button id="btn-exportar-guardias" class="btn-exportar"><i class="fas fa-file-excel"></i> Excel</button>
+                    <button id="btn-exportar-guardias-pdf" class="btn-exportar pdf"><i class="fas fa-file-pdf"></i> PDF</button>
+                </div>
             </div>
             
             <div style="overflow-x: auto;">
@@ -361,19 +364,23 @@
                     <div><label style="font-size:12px;">Tipo</label><select id="asistencia-tipo" style="padding:8px 12px;border-radius:6px;"><option value="todos">Todos</option><option value="teacher">Teachers</option><option value="asistente">Teacher Aides</option></select></div>
                     <div><button id="btn-filtrar-asistencia" style="padding:8px 20px;background:var(--azul-500);color:white;border:none;border-radius:6px;"><i class="fas fa-search"></i> Filtrar</button></div>
                 </div>
-                <div><button id="btn-exportar-excel" style="padding:8px 20px;background:var(--azul-100);color:var(--azul-500);border:none;border-radius:6px;"><i class="fas fa-file-excel"></i> Exportar a Excel</button></div>
+                <div class="botones-exportar">
+                    <button id="btn-exportar-excel" class="btn-exportar"><i class="fas fa-file-excel"></i> Exportar a Excel</button>
+                    <button id="btn-exportar-pdf" class="btn-exportar pdf"><i class="fas fa-file-pdf"></i> Exportar a PDF</button>
+                </div>
             </div>
             
-            <div style="margin-bottom: 20px; padding: 15px; background: var(--azul-50); border-radius: 10px; display: flex; gap: 20px; flex-wrap: wrap;">
-                <div><strong>Asignaciones del día:</strong> <span id="total-asignaciones">0</span></div>
-                <div><strong>Teachers:</strong> <span id="total-teachers">0</span></div>
-                <div><strong>Teacher Aides:</strong> <span id="total-asistentes">0</span></div>
-                <div><strong>Presentes:</strong> <span id="total-presentes">0</span></div>
-                <div><strong>Ausentes:</strong> <span id="total-ausentes">0</span></div>
+            <div class="lista-resumen">
+                <div class="chip-resumen"><i class="fas fa-users"></i> <span id="total-asignaciones">0</span> Personas</div>
+                <div class="chip-resumen"><i class="fas fa-chalkboard-teacher"></i> <span id="total-teachers">0</span> Teachers</div>
+                <div class="chip-resumen"><i class="fas fa-hands-helping"></i> <span id="total-asistentes">0</span> Teacher Aides</div>
+                <div class="chip-resumen presente"><i class="fas fa-check-circle"></i> <span id="total-presentes">0</span> Presentes</div>
+                <div class="chip-resumen ausente"><i class="fas fa-times-circle"></i> <span id="total-ausentes">0</span> Ausentes</div>
+                <div class="chip-resumen pendiente"><i class="fas fa-clock"></i> <span id="total-pendientes-lista">0</span> Sin registrar</div>
             </div>
             
             <div style="overflow-x: auto;">
-                <table style="width:100%; border-collapse:collapse; background:white; border-radius:10px; overflow:hidden; box-shadow:0 2px 10px rgba(57, 88, 134, 0.05);">
+                <table class="tabla-asistencia" style="width:100%; border-collapse:collapse; background:white; border-radius:10px; overflow:hidden; box-shadow:0 2px 10px rgba(57, 88, 134, 0.05);">
                     <thead><tr style="background:var(--azul-50); border-bottom:2px solid var(--azul-100);">
                         <th style="padding:12px;">#</th><th style="padding:12px;">Nombre</th><th style="padding:12px;">Tipo</th>
                         <th style="padding:12px;">Salón Asignado</th><th style="padding:12px;text-align:center;">Asistencia</th><th style="padding:12px;">Observaciones</th>
@@ -393,6 +400,7 @@
 
 
 <script src="bd-cliente.js"></script>
+<script src="pdf.js"></script>
 <script src="constantes.js"></script>
 <script src="calendario.js"></script>
 <script src="menu1.js"></script>

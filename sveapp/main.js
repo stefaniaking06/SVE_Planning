@@ -70,6 +70,9 @@ app.whenReady().then(() => {
     }
   });
 
+  // ===== EXPORTAR A PDF ===== (ver pdf-main.js y pdf.js)
+  require('./pdf-main').registrarExportarPDF(ipcMain);
+
   crearVentanaLogin();
 });
 

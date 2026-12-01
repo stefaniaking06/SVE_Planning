@@ -388,3 +388,202 @@ button:hover {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* ===== BOTONES DE EXPORTAR (Excel / PDF) ===== */
+.botones-exportar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-exportar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--azul-100);
+    color: var(--azul-500);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-exportar.pdf {
+    background: var(--azul-500);
+    color: white;
+}
+
+.btn-exportar:hover {
+    filter: brightness(0.95);
+}
+
+/* ===== LISTA DE ASISTENCIA CON COLORES ===== */
+.lista-resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.chip-resumen {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: var(--azul-50);
+    border: 1px solid var(--azul-100);
+    color: var(--azul-500);
+    font-size: 13px;
+}
+
+.chip-resumen span {
+    font-weight: 700;
+}
+
+.chip-resumen.presente {
+    background: var(--azul-500);
+    border-color: var(--azul-500);
+    color: white;
+}
+
+.chip-resumen.ausente {
+    background: #FBEAEA;
+    border-color: #F2C4C0;
+    color: var(--color-peligro);
+}
+
+.chip-resumen.pendiente {
+    background: white;
+    border-style: dashed;
+    border-color: var(--azul-300);
+    color: var(--azul-400);
+}
+
+.tabla-asistencia td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--azul-100);
+    vertical-align: middle;
+}
+
+/* Barra de color a la izquierda según el estado */
+.tabla-asistencia tr td:first-child {
+    border-left: 4px solid transparent;
+    color: var(--azul-400);
+}
+
+.tabla-asistencia tr.fila-presente td:first-child {
+    border-left-color: var(--azul-500);
+}
+
+.tabla-asistencia tr.fila-ausente td {
+    background: #FDF3F2;
+}
+
+.tabla-asistencia tr.fila-ausente td:first-child {
+    border-left-color: var(--color-peligro);
+}
+
+.tabla-asistencia tr.fila-pendiente td:first-child {
+    border-left-color: var(--azul-200);
+}
+
+.lista-nombre {
+    font-weight: 600;
+}
+
+.lista-salon {
+    font-weight: 600;
+}
+
+.lista-sin-salon {
+    color: var(--azul-300);
+    font-style: italic;
+}
+
+.lista-vacia {
+    text-align: center;
+    padding: 40px;
+    color: var(--azul-400);
+}
+
+/* Etiqueta Teacher / Teacher Aide */
+.badge-tipo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.badge-tipo.teacher {
+    background: var(--azul-100);
+    color: var(--azul-500);
+}
+
+.badge-tipo.aide {
+    background: var(--azul-50);
+    color: var(--azul-400);
+    border: 1px solid var(--azul-200);
+}
+
+/* Botones Presente / Ausente (el radio queda oculto) */
+.opciones-asistencia {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.opcion {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--azul-100);
+    background: white;
+    color: var(--azul-400);
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+}
+
+.opcion input {
+    display: none;
+}
+
+.opcion:hover {
+    background: var(--azul-50);
+}
+
+.opcion.presente:has(input:checked) {
+    background: var(--azul-500);
+    border-color: var(--azul-500);
+    color: white;
+}
+
+.opcion.ausente:has(input:checked) {
+    background: var(--color-peligro);
+    border-color: var(--color-peligro);
+    color: white;
+}
+
+.lista-observacion {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--azul-100);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    background: white;
+}
+
+.lista-observacion:focus {
+    outline: none;
+    border-color: var(--azul-400);
+}

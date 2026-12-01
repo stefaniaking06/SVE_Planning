@@ -166,6 +166,27 @@ function exportarGuardiasExcel() {
     alert(`Guardias exportadas: guardias_${hoy}.csv`);
 }
 
+function exportarGuardiasPDF() {
+    const hoy = fechaLocal();
+    const filas = [];
+    for (const data of Object.values(ZONAS_GUARDIA)) {
+        if (data.asignados.length) {
+            data.asignados.forEach(a => filas.push({ estado: 'presente', celdas: [data.nombre, a] }));
+        } else {
+            filas.push({ estado: 'pendiente', celdas: [data.nombre, 'No asignado'] });
+        }
+    }
+    let asignados = 0, cupos = 0;
+    for (const data of Object.values(ZONAS_GUARDIA)) { asignados += data.asignados.length; cupos += data.max - data.asignados.length; }
+    window.exportarPDF({
+        titulo: 'Guardias del día',
+        subtitulo: `Fecha: ${hoy}`,
+        resumen: [['Asignados', asignados], ['Cupos restantes', cupos]],
+        columnas: ['Zona', 'Teacher Aide asignado'],
+        filas
+    }, `guardias_${hoy}.pdf`);
+}
+
 function refrescarGuardias() {
     actualizarSelectsGuardias();
     actualizarResumenGuardias();
@@ -179,6 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
         actualizarResumenGuardias();
         document.getElementById('btn-guardar-guardias')?.addEventListener('click', guardarGuardias);
         document.getElementById('btn-exportar-guardias')?.addEventListener('click', exportarGuardiasExcel);
+        document.getElementById('btn-exportar-guardias-pdf')?.addEventListener('click', exportarGuardiasPDF);
     }, 500);
 });
 

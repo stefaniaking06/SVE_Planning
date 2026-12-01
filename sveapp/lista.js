@@ -2,6 +2,14 @@
 // Los registros se leen y guardan en la base de datos (tabla "asistencias").
 let filasActuales = [];
 
+// Busca en el mapa (window.ocupacion) el salón donde está asignada una persona
+function salonDe(nombre) {
+    for (const [lugar, datos] of Object.entries(window.ocupacion || {})) {
+        if (datos.teacher === nombre || (datos.asistentes || []).includes(nombre)) return lugar;
+    }
+    return null;
+}
+
 function cargarAsignacionesDelDia(fecha) {
     const registros = {};
     window.bd.asistenciasDelDia(fecha).forEach(r => registros[r.nombre] = r);
@@ -10,7 +18,7 @@ function cargarAsignacionesDelDia(fecha) {
     TODOS_ASISTENTES.forEach(a => asignaciones.push({ nombre: a, tipo: 'asistente' }));
     asignaciones.forEach(a => {
         const r = registros[a.nombre];
-        a.salon = 'Por asignar';
+        a.salon = salonDe(a.nombre) || 'Por asignar';
         a.asistencia = r?.estado === 'presente' ? true : (r?.estado === 'ausente' ? false : null);
         a.observaciones = r?.observaciones || '';
     });
@@ -26,31 +34,36 @@ function renderizarTablaAsistencia() {
     const tipo = document.getElementById('asistencia-tipo').value;
     if (tipo !== 'todos') asignaciones = asignaciones.filter(a => a.tipo === tipo);
     asignaciones.sort((a,b) => a.tipo !== b.tipo ? (a.tipo === 'teacher' ? -1 : 1) : a.nombre.localeCompare(b.nombre));
-    
-    document.getElementById('total-asignaciones').innerText = (tipo === 'todos' ? TODOS_TEACHERS.length + TODOS_ASISTENTES.length : asignaciones.length);
+
+    const presentes = asignaciones.filter(a => a.asistencia === true).length;
+    const ausentes = asignaciones.filter(a => a.asistencia === false).length;
+    document.getElementById('total-asignaciones').innerText = asignaciones.length;
     document.getElementById('total-teachers').innerText = asignaciones.filter(a => a.tipo === 'teacher').length;
     document.getElementById('total-asistentes').innerText = asignaciones.filter(a => a.tipo === 'asistente').length;
-    document.getElementById('total-presentes').innerText = asignaciones.filter(a => a.asistencia === true).length;
-    document.getElementById('total-ausentes').innerText = asignaciones.filter(a => a.asistencia === false).length;
-    
+    document.getElementById('total-presentes').innerText = presentes;
+    document.getElementById('total-ausentes').innerText = ausentes;
+    document.getElementById('total-pendientes-lista').innerText = asignaciones.length - presentes - ausentes;
+
     filasActuales = asignaciones;
     const tbody = document.getElementById('tabla-asistencia-body');
-    if (!asignaciones.length) { tbody.innerHTML = '<table><td colspan="6">No hay datos</td></td>'; return; }
-    
+    if (!asignaciones.length) { tbody.innerHTML = '<tr><td colspan="6" class="lista-vacia">No hay datos</td></tr>'; return; }
+
     let html = '';
     asignaciones.forEach((a, i) => {
-        html += `<tr>
-            <td style="padding:12px">${i+1}</td>
-            <td style="padding:12px">${escapeHtml(a.nombre)}</td>
-            <td style="padding:12px">${a.tipo === 'teacher' ? 'Teacher' : 'Teacher Aide'}</td>
-            <td style="padding:12px">${a.salon}</td>
-            <td style="padding:12px;text-align:center">
-                <div style="display:flex;gap:20px;justify-content:center">
-                    <label style="cursor:pointer"><input type="radio" name="asistencia-${i}" value="presente" ${a.asistencia === true ? 'checked' : ''} onchange="actualizarAsistencia(${i}, true)"> Presente</label>
-                    <label style="cursor:pointer"><input type="radio" name="asistencia-${i}" value="ausente" ${a.asistencia === false ? 'checked' : ''} onchange="actualizarAsistencia(${i}, false)"> Ausente</label>
+        const estado = a.asistencia === true ? 'presente' : (a.asistencia === false ? 'ausente' : 'pendiente');
+        const esTeacher = a.tipo === 'teacher';
+        html += `<tr class="fila-${estado}">
+            <td>${i + 1}</td>
+            <td class="lista-nombre">${escapeHtml(a.nombre)}</td>
+            <td><span class="badge-tipo ${esTeacher ? 'teacher' : 'aide'}"><i class="fas ${esTeacher ? 'fa-chalkboard-teacher' : 'fa-hands-helping'}"></i> ${esTeacher ? 'Teacher' : 'Teacher Aide'}</span></td>
+            <td class="${a.salon === 'Por asignar' ? 'lista-sin-salon' : 'lista-salon'}">${escapeHtml(a.salon)}</td>
+            <td>
+                <div class="opciones-asistencia">
+                    <label class="opcion presente"><input type="radio" name="asistencia-${i}" value="presente" ${a.asistencia === true ? 'checked' : ''} onchange="actualizarAsistencia(${i}, true)"><i class="fas fa-check"></i> Presente</label>
+                    <label class="opcion ausente"><input type="radio" name="asistencia-${i}" value="ausente" ${a.asistencia === false ? 'checked' : ''} onchange="actualizarAsistencia(${i}, false)"><i class="fas fa-times"></i> Ausente</label>
                 </div>
             </td>
-            <td style="padding:12px"><input type="text" placeholder="Observacion" value="${escapeHtml(a.observaciones || '')}" style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--azul-100)" onchange="actualizarObservacion(${i}, this.value)"></td>
+            <td><input type="text" class="lista-observacion" placeholder="Observación" value="${escapeHtml(a.observaciones || '')}" onchange="actualizarObservacion(${i}, this.value)"></td>
         </tr>`;
     });
     tbody.innerHTML = html;
@@ -131,11 +144,35 @@ function exportarAExcel() {
     alert(`Exportado: asistencia_${fecha}.csv`);
 }
 
+function exportarListaPDF() {
+    const fecha = document.getElementById('asistencia-fecha').value;
+    if (!fecha) { alert('Selecciona fecha'); return; }
+    renderizarTablaAsistencia();
+    const filas = filasActuales.map((a, i) => {
+        const estado = a.asistencia === true ? 'presente' : (a.asistencia === false ? 'ausente' : 'pendiente');
+        return {
+            estado,
+            celdas: [i + 1, a.nombre, a.tipo === 'teacher' ? 'Teacher' : 'Teacher Aide', a.salon,
+                     estado === 'presente' ? 'Presente' : (estado === 'ausente' ? 'Ausente' : 'Sin registrar'),
+                     a.observaciones || '']
+        };
+    });
+    const contar = e => filas.filter(f => f.estado === e).length;
+    window.exportarPDF({
+        titulo: 'Lista de Asistencia',
+        subtitulo: `Fecha: ${fecha}`,
+        resumen: [['Personas', filas.length], ['Presentes', contar('presente')], ['Ausentes', contar('ausente')], ['Sin registrar', contar('pendiente')]],
+        columnas: ['#', 'Nombre', 'Tipo', 'Salón', 'Asistencia', 'Observaciones'],
+        filas
+    }, `asistencia_${fecha}.pdf`);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const hoy = fechaLocal();
     document.getElementById('asistencia-fecha').value = hoy;
     document.getElementById('btn-filtrar-asistencia')?.addEventListener('click', renderizarTablaAsistencia);
     document.getElementById('btn-exportar-excel')?.addEventListener('click', exportarAExcel);
+    document.getElementById('btn-exportar-pdf')?.addEventListener('click', exportarListaPDF);
     document.getElementById('btn-guardar-asistencia')?.addEventListener('click', guardarAsistencia);
     document.getElementById('btn-marcar-todos')?.addEventListener('click', marcarTodosPresentes);
     document.getElementById('asistencia-fecha')?.addEventListener('change', renderizarTablaAsistencia);
