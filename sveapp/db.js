@@ -155,6 +155,14 @@ const acciones = {
       .run(fecha, idPersona(nombre), observaciones);
     return true;
   },
+    // Fechas (AAAA-MM-DD) entre "desde" y "hasta" que tienen asistencias registradas
+  diasConRegistros({ desde, hasta }) {
+    return db.prepare(`
+      SELECT DISTINCT fecha FROM asistencias
+      WHERE fecha BETWEEN ? AND ? AND estado IS NOT NULL
+      ORDER BY fecha`).all(desde, hasta).map(f => f.fecha);
+  },
+
 
   // --- Mapa (ocupación de salones) ---
   obtenerOcupacion() {
