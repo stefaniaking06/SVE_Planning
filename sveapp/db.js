@@ -85,24 +85,22 @@ function transaccion(fn) {
   }
 }
 
-// ----- Personal de ejemplo -----
-// INSERT OR IGNORE: solo agrega a quien todavía no existe (el nombre es único),
-// así que también llena las bases de datos que ya tenían el personal anterior.
+// ----- Personal inicial -----
+// Solo se carga cuando la tabla "personal" está vacía (base de datos nueva),
+// así no vuelve a aparecer gente que se haya borrado a propósito.
 const PERSONAL_INICIAL = {
   teacher: [
-    'Ana García', 'Luis Martínez', 'Martha Rodríguez', 'Javier López',
-    'Patricia Morales', 'Roberto Díaz', 'Gabriela Torres', 'Fernando Ruiz',
-    'Claudia Vargas', 'Ricardo Mendoza'
+    'Yamil Leyva', 'Xochitl López', 'Stefania King',
+    'Vania Castañedo', 'Karola King', 'Lia Higuera'
   ],
   asistente: [
-    'Carlos Pérez', 'Sofía Ramírez', 'María González', 'José Hernández', 'Laura Flores',
-    'Andrea Castillo', 'Diego Navarro', 'Valeria Ortiz', 'Miguel Reyes', 'Daniela Herrera',
-    'Jorge Silva', 'Fernanda Rojas', 'Alberto Cruz'
+    'Vanya Ibarra', 'Alberto Leon', 'Angel Espinoza', 'Alfredo Martinez',
+    'Romina Roman', 'Emily Sandoval', 'Luis Alfaro'
   ]
 };
 
-{
-  const insertar = db.prepare('INSERT OR IGNORE INTO personal (nombre, tipo) VALUES (?, ?)');
+if (db.prepare('SELECT COUNT(*) AS n FROM personal').get().n === 0) {
+  const insertar = db.prepare('INSERT INTO personal (nombre, tipo) VALUES (?, ?)');
   transaccion(() => {
     for (const [tipo, nombres] of Object.entries(PERSONAL_INICIAL)) {
       nombres.forEach(n => insertar.run(n, tipo));
